@@ -15,6 +15,10 @@
   const TILT = 0.38;           // view elevation (radians)
   const PERIOD = 150;          // seconds per full turn
   const HEIGHT_GAIN = 0.05;    // vertical exaggeration relative to tile width
+  const STEP = 2;              // draw every second grid line
+  const LINES = [];            // grid lines to draw, always including both outer edges
+  for (let k = 0; k < N - 1; k += STEP) LINES.push(k);
+  LINES.push(N - 1);
   let angle = 0.9, last = 0, visible = true, raf = 0, colour = "#3e3e75", w = 0, h = 0;
 
   function readColour() {
@@ -34,9 +38,9 @@
     if (!w || !h) return;
     ctx.clearRect(0, 0, w, h);
     const wide = w > 760;                          // beside the title on wide screens, below it on phones
-    const size = wide ? Math.min(w * 0.45, h * 1.15) : w * 0.85;   // tile width on screen
-    const cx = wide ? w * 0.72 : w * 0.5;
-    const cy = wide ? h * 0.6 : h * 0.7;
+    const size = wide ? Math.min(w * 0.38, h * 1.0) : w * 0.85;    // tile width on screen
+    const cx = wide ? w * 0.76 : w * 0.5;
+    const cy = wide ? h * 0.64 : h * 0.7;
     const ca = Math.cos(angle), sa = Math.sin(angle), st = Math.sin(TILT), ct = Math.cos(TILT);
     const px = new Float32Array(N * N), py = new Float32Array(N * N);
     for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
@@ -45,13 +49,16 @@
       px[k] = cx + rx * size;
       py[k] = cy + ry * size * st - H[k] * HEIGHT_GAIN * size * ct;
     }
-    ctx.strokeStyle = colour; ctx.lineWidth = 0.7; ctx.globalAlpha = 0.42;
+    // Lighter lines on the dark theme, where teal on violet reads much brighter.
+    const dark = document.documentElement.dataset.theme === "dark";
+    ctx.strokeStyle = colour; ctx.lineWidth = 0.7; ctx.globalAlpha = dark ? 0.28 : 0.42;
     ctx.beginPath();
-    for (let j = 0; j < N; j++) {                    // rows
+    // Every second grid line (20 x 20 lines); each line still follows all 40 heights.
+    for (const j of LINES) {                         // rows
       ctx.moveTo(px[j * N], py[j * N]);
       for (let i = 1; i < N; i++) ctx.lineTo(px[j * N + i], py[j * N + i]);
     }
-    for (let i = 0; i < N; i++) {                    // columns
+    for (const i of LINES) {                         // columns
       ctx.moveTo(px[i], py[i]);
       for (let j = 1; j < N; j++) ctx.lineTo(px[j * N + i], py[j * N + i]);
     }
