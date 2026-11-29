@@ -1,3 +1,5 @@
+![Calperum tile 109 LiDAR point cloud coloured by elevation](docs/figures/fvc-structure-header.png)
+
 # fvcStructureRangeland3D
 
 [![PyPI](https://img.shields.io/pypi/v/fvc3d)](https://pypi.org/project/fvc3d/)
