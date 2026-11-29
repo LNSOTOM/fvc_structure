@@ -47,28 +47,27 @@ logs and software versions with the results.
 
 ## Environment
 
-Use an environment with Python 3.10, GDAL Python bindings and `gdalwarp`,
-Rasterio, GeoPandas, Shapely, NumPy, Pandas and SciPy. The repository's
-[`envs/environment.yml`](../envs/environment.yml) lists these, but is not a locked
-cross-platform environment. The shared `uv` environment for Phases 1–2 does
-not include GeoPandas or the GDAL Python bindings. After activating the
-environment to be used, check:
+Phases 3–5 share one environment. The shared `uv` environment for Phases 1–2
+does not include GeoPandas or the GDAL Python bindings. From the repository
+root, create it from the lock file (exact versions, linux-64) and activate it:
+
+```text
+micromamba create -f envs/environment.linux-64.lock -n fvc_structure
+micromamba activate fvc_structure
+```
+
+On other platforms, use `micromamba create -f envs/environment.yml`, which
+resolves the same packages afresh; see [`envs/`](../envs/environment.yml).
+Then check:
 
 ```text
 python -c "from osgeo import gdal; import geopandas, rasterio, shapely, scipy; print('Geospatial imports OK')"
 gdalwarp --version
 ```
 
-For a separate minimal conda environment, for example:
-
-```text
-conda create -n fvc-phase3 -c conda-forge python=3.10 gdal rasterio geopandas numpy scipy pyyaml
-conda activate fvc-phase3
-```
-
-Save `conda list --explicit` or the equivalent environment export with each
-run; exports may be platform-specific. Use Windows paths in Windows Python and
-Linux/WSL paths in Linux/WSL Python.
+If you build from `environment.yml`, save `micromamba env export --explicit`
+with each run, since a fresh solve can pick newer versions. Use Windows paths
+in Windows Python and Linux/WSL paths in Linux/WSL Python.
 
 ## Preparing the historical products
 

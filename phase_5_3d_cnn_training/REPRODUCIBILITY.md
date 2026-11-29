@@ -62,20 +62,20 @@ conversion; do not interchange the two without validating labels.
 
 ## Environment
 
-Use a separate environment. For example:
+Use the shared Phases 3–5 environment (see
+[Phase 3](../phase_3_2D_imagery_prep/REPRODUCIBILITY.md#environment)):
 
 ```text
-conda create -n fvc-phase5 -c conda-forge python=3.10 pip
-conda activate fvc-phase5
-python -m pip install laspy numpy "pandas<3" pyntcloud pyyaml
+micromamba create -f envs/environment.linux-64.lock -n fvc_structure
+micromamba activate fvc_structure
 python -c "import laspy, numpy, pandas, pyntcloud, yaml; print('Phase 5 imports OK')"
 ```
 
-These are not a locked cross-platform environment. Record your environment and
-versions with the run. Use Windows paths with Windows Python and Linux/WSL
-paths with Linux/WSL Python; quote Windows paths with single quotes in YAML.
-PyntCloud 0.3.1 emitted pandas indexing deprecation warnings during validation
-with pandas 2.3.3; the example avoids assuming compatibility with pandas 3.
+Record the versions with the run if you did not use the lock file. Use Windows
+paths with Windows Python and Linux/WSL paths with Linux/WSL Python; quote
+Windows paths with single quotes in YAML. PyntCloud 0.3.1 emitted pandas
+indexing deprecation warnings during validation with pandas 2.3.3, so the
+environment pins `pandas<3`.
 ForestFormer training has additional dependencies and GPU requirements; see
 its [setup](../ForestFormer3D/readme.md) and
 [experiment runbook](../ForestFormer3D/README_ForAINetV2_experiments.md).
