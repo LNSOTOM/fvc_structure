@@ -4,10 +4,19 @@
 [![Python](https://img.shields.io/pypi/pyversions/fvc3d)](https://pypi.org/project/fvc3d/)
 [![License: MIT](https://img.shields.io/pypi/l/fvc3d)](LICENSE)
 
-UAS LiDAR and imagery are prepared as structure-labelled 3D tiles for
-ForestFormer3D and SegmentAnyTree.
+Code for transferring 2D vegetation growth-form labels from UAS imagery onto
+UAS LiDAR point clouds, and for benchmarking 3D deep learning models
+(ForestFormer3D and SegmentAnyTree) on the labelled tiles, in semi-arid
+rangelands.
 
-See the [research workflow guide](https://lnsotom.github.io/fvc_structure/) for practical Phase 1–5 instructions.
+**Where to start**
+
+| If you want to… | Go to |
+|---|---|
+| Label your own point cloud from a 2D label raster | [Python API (`fvc3d`)](#python-api-fvc3d): `pip install fvc3d` |
+| Reproduce the paper's data preparation | [Pipeline phases](#pipeline-phases), Phases 1–5 |
+| Run or evaluate the 3D models | [3D deep learning models](#3d-deep-learning-models) |
+| Follow step-by-step instructions | The [research workflow guide](https://lnsotom.github.io/fvc_structure/) |
 
 ## Citation
 
@@ -20,17 +29,20 @@ If you use this code, please cite the paper that describes it:
 
 GitHub's **Cite this repository** button gives the same reference (see [CITATION.cff](CITATION.cff)).
 
-## Data and models
+## Data and pre-trained models
 
-Labelled 3D tiles, label-transfer data, split lists, the six pre-trained
-ForestFormer3D models and test predictions are on Zenodo:
-[doi:10.5281/zenodo.24431573](https://doi.org/10.5281/zenodo.24431573).
-UAS imagery and FVC labels: [doi:10.5281/zenodo.15036860](https://doi.org/10.5281/zenodo.15036860).
+| Record | Contents |
+|---|---|
+| [doi:10.5281/zenodo.24431573](https://doi.org/10.5281/zenodo.24431573) | Labelled 3D tiles, label-transfer data, split lists, the six pre-trained ForestFormer3D models and their test predictions |
+| [doi:10.5281/zenodo.15036860](https://doi.org/10.5281/zenodo.15036860) | UAS imagery and fractional vegetation cover (FVC) labels |
 
-```
-LiDAR + UAS imagery → DSM → co-registration → 2D tiles + labels
-                          → structure-classified LAS → model inputs → instance + semantic predictions
-```
+## Environments
+
+| Environment | For | Set up |
+|---|---|---|
+| `uv` (locked) | `fvc3d`, Phases 1–2, notebooks | `uv sync --locked` (Python 3.10, from `.python-version`) |
+| conda | Phases 3–5 (GDAL, GeoPandas, PDAL) | `conda env create -f envs/environment.yml` |
+| Docker | ForestFormer3D and SegmentAnyTree | See [3D deep learning models](#3d-deep-learning-models) |
 
 ## Python API (`fvc3d`)
 
@@ -154,6 +166,11 @@ fvc_structure/
 
 ## Pipeline phases
 
+```
+LiDAR + UAS imagery → DSM → co-registration → 2D tiles + labels
+                          → structure-classified LAS → model inputs → instance + semantic predictions
+```
+
 Follow the phase links for methods and the handoffs for reproducible commands.
 Phase 4 requires an ICP-registered tile; Phase 2 GeFolki is not ICP.
 
@@ -173,21 +190,31 @@ Step and package docs:
 - Phase 5 — [`lidar_preprocessing` package](phase_5_3d_cnn_training/lidar_preprocessing/README.md)
 
 
-## Models
+## 3D deep learning models
 
-Run on the Phase 5 outputs.
+Both models run in Docker on the Phase 5 outputs. They are third-party code,
+included here with the changes needed for the experiments; see [Licence](#licence).
 
-**ForestFormer3D (ForAINetV2)** — unified, end-to-end framework for precise individual tree
-(instance) and semantic segmentation.
+| Model | Task | Experiments in the paper |
+|---|---|---|
+| **ForestFormer3D** | Semantic and individual-tree instance segmentation (unified, end-to-end) | 1A zero-shot transfer · 2A/2B few-shot fine-tuning · 3A–3C training from scratch |
+| **SegmentAnyTree** | Class-agnostic tree instance segmentation | 1B zero-shot transfer only (instance metrics) |
+
+Experiment 1 applies the forest-trained models (FOR-instanceV2) unchanged.
+Experiment 2 fine-tunes ForestFormer3D's forest-pretrained checkpoint on the
+rangeland L1 tiles, and Experiment 3 trains the same configuration from random
+weights, so the only difference between them is the initialisation.
+
+**ForestFormer3D**
 
 - [Environment setup / Docker](ForestFormer3D/readme.md)
-- [Quick setup](ForestFormer3D/README_quick_setup.md) — enter container → data prep → train → test
-- [ForAINetV2 experiment runbook](ForestFormer3D/README_ForAINetV2_experiments.md)
+- [Quick setup](ForestFormer3D/README_quick_setup.md): enter container → data prep → train → test
+- [Experiment runbook](ForestFormer3D/README_ForAINetV2_experiments.md): every command for Experiments 1–3, with stable step IDs (`E1.2`, `E2A.3`, …)
 
-**SegmentAnyTree (ForAINetV2 / FOR-instanceV2)**
+**SegmentAnyTree**
 
-- [Environment setup / Docker](SegmentAnyTree/README.md) — also on [GitHub](https://github.com/LNSOTOM/fvc_structure/tree/main/SegmentAnyTree)
-- [Multi-GPU Docker inference](SegmentAnyTree/README_ForAINetV2_multi_gpu_inference.md)
+- [Environment setup / Docker](SegmentAnyTree/README.md)
+- [Multi-GPU Docker inference and metrics](SegmentAnyTree/README_ForAINetV2_multi_gpu_inference.md)
 
 ## Licence
 
