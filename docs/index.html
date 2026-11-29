@@ -634,7 +634,7 @@ python phase_2_lidar_coregistration/gefolki/python_myscripts/align_lidar_with_fl
           <summary>L2 settings and alignment checks</summary>
           <p>For L2, keep the template settings and use <code>gefolki_flow_l2.py</code> and <code>align_lidar_with_flow_l2.py</code>. The <a href="https://github.com/LNSOTOM/fvc_structure/blob/main/phase_2_lidar_coregistration/REPRODUCIBILITY.md">Phase 2 reproducibility guide</a> documents the settings. Use the <a href="https://github.com/LNSOTOM/fvc_structure/blob/main/phase_2_lidar_coregistration/gefolki/notebooks/stats_align_lidar_with_flow.py.ipynb">validation notebook</a> to check alignment statistics.</p>
         </details>
-        <p><strong>Next.</strong> Prepare masks and predictor grids in <a href="#phase-3">Phase 3</a>. Keep the aligned point cloud for the tile-level ICP registration required by <a href="#phase-4">Phase 4</a>.</p>
+        <p><strong>Next.</strong> Prepare masks and predictor grids in <a href="#phase-3">Phase 3</a>. Keep the aligned point cloud for the tile-level ICP registration required by <a href="#phase-4">Phase 4</a>. That registration is not part of this repository: in the paper, each LiDAR tile was registered to the matching RGB dense point-cloud tile with Iterative Closest Point (ICP) in CloudCompare.</p>
       </section>
 
       <section id="phase-3" class="phase">
