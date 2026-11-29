@@ -146,8 +146,8 @@ fvc_structure/
 │
 ├── docs/                            # Project website (GitHub Pages)
 │
-├── pyproject.toml                   # fvc3d package metadata
-├── environment.yml, requirements.txt
+├── envs/                            # environment.yml (conda, Phases 3–5), requirements-viewer.txt
+├── pyproject.toml, uv.lock          # fvc3d package metadata and locked uv environment
 ├── CITATION.cff, LICENSE, THIRD_PARTY_NOTICES.md
 └── .github/workflows/               # Publish fvc3d to PyPI on each GitHub release
 ```
