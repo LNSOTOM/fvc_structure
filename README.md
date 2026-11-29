@@ -125,19 +125,33 @@ take an edge crown's ID, and the crown vote can then turn them into mallee.
 
 ## Repository layout
 
+Start with `src/fvc3d/` if you only need label transfer. Use the `phase_*`
+folders to rerun the full pipeline, in order. Each phase folder has a
+`README_*.md` (method) and a `REPRODUCIBILITY.md` (commands and handoff).
+
 ```
 fvc_structure/
 ├── src/fvc3d/                       # Python API: transfer_labels() and its stages
-├── configs/ examples/               # fvc3d settings and usage examples
+├── configs/                         # fvc3d settings (classes.yaml, transfer_labels.yaml)
+├── examples/                        # fvc3d usage example
+│
 ├── phase_1_image_processing/        # DSM generation from LAS (PDAL)
-├── phase_2_lidar_coregistration/    # gefolki/ (optical flow), step_0_checks/ (CRS)
-├── phase_3_2D_imagery_prep/         # step_1 tiling, step_2 2D structure labels
+├── phase_2_lidar_coregistration/    # step_0_checks/ (CRS), gefolki/ (optical flow)
+├── phase_3_2D_imagery_prep/         # step_1 tiling, step_2 2D structure labels, step_3 label quality
 ├── phase_4_3D_lidar_prep/           # step_1 clipping, step_2 csf_znorm, step_3 structure_class
 ├── phase_5_3d_cnn_training/         # lidar_preprocessing/, forestformer_preprocessing/
-├── ForestFormer3D/                  # Vendored model + ForAINetV2 docs
-├── SegmentAnyTree/                  # Vendored model + inference docs
-├── tools/ + docs/                   # Qualitative results viewer app and HTML
-└── environment.yml, requirements.txt, Procfile, wsgi.py
+│
+├── ForestFormer3D/                  # Third-party model (vendored) + ForAINetV2 experiment docs
+├── SegmentAnyTree/                  # Third-party model (vendored) + inference docs
+│
+├── tools/                           # Qualitative results viewer app, model-example builder
+├── docs/                            # Project website (GitHub Pages)
+├── Procfile, wsgi.py                # Deploy the viewer app (gunicorn)
+│
+├── pyproject.toml                   # fvc3d package metadata
+├── environment.yml, requirements.txt
+├── CITATION.cff, LICENSE, THIRD_PARTY_NOTICES.md
+└── .github/workflows/               # Publish fvc3d to PyPI on each GitHub release
 ```
 
 ## Pipeline phases
