@@ -144,7 +144,6 @@ fvc_structure/
 ├── ForestFormer3D/                  # Third-party model (vendored) + ForAINetV2 experiment docs
 ├── SegmentAnyTree/                  # Third-party model (vendored) + inference docs
 │
-├── tools/                           # Qualitative results viewer app, model-example builder
 ├── docs/                            # Project website (GitHub Pages)
 │
 ├── pyproject.toml                   # fvc3d package metadata
