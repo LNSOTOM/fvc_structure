@@ -1,4 +1,4 @@
-[![fvcStructureRangeland3D — Transfer 2D vegetation labels from drone imagery to LiDAR point clouds and benchmark 3D models in rangelands.](docs/figures/fvc-structure-header.png?v=f97410b51863)](https://lnsotom.github.io/fvc_structure/#top)
+[![fvcStructureRangeland3D — Transfer 2D vegetation labels from drone imagery to LiDAR point clouds and benchmark 3D models in rangelands. Tile 109 is shown by elevation in panel A and by mallee, shrub, and hummock classes in panel B.](docs/figures/fvc-structure-header.png?v=2f439a39db68)](https://lnsotom.github.io/fvc_structure/#top)
 
 [![PyPI](https://img.shields.io/pypi/v/fvc3d)](https://pypi.org/project/fvc3d/)
 [![Python](https://img.shields.io/pypi/pyversions/fvc3d)](https://pypi.org/project/fvc3d/)
