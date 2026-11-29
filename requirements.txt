@@ -1,4 +1,4 @@
-# Packages for the qualitative results viewer (tools/qualitative_results_app.py).
+# Packages for the qualitative results viewer (ForestFormer3D/tools/qualitative_results_app.py).
 # The fvc3d package itself installs from pyproject.toml: pip install fvc3d
 dash==3.1.0
 plotly==6.2.0

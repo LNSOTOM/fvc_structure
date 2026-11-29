@@ -126,7 +126,7 @@ and verify the actual exported labels and instance handling before training.
 The single-tile command does not create NPZ, NPY training arrays, split lists or
 model predictions.
 
-## Rebuild the guide's comparison examples
+## How the guide's comparison examples were built
 
 The [guide](https://lnsotom.github.io/fvc_structure/#model-comparison-heading) displays sampled
 historical ForestFormer3D Experiment 1A and 2B results, not Phase 5 PLY inputs. The
@@ -141,16 +141,9 @@ These are saved prediction PLYs containing `semantic_gt`, `semantic_pred`,
 `instance_gt` and `instance_pred`; the full original evaluation files and
 logs are needed to reproduce metrics.
 
-In an environment with NumPy and `plyfile` (included in the ForestFormer3D
-Docker environment), replace the three example directories with the saved
-evaluation directories and run from the repository root:
-
-```text
-python tools/build_model_examples.py --medium-dir PATH_TO_STAGE1_MEDIUM_EVAL --low-dir PATH_TO_STAGE2_LOW_EVAL --forest-dir PATH_TO_ZERO_SHOT_FOREST_EVAL --output docs/figures/model-comparison-data.js
-```
-
-The script selects up to 60,000 points per scene with seed 2026, rounds XYZ
-to 1 mm and retains their reference and predicted labels. The density control
+The guide's data file, `docs/figures/model-comparison-data.js`, was built from
+these PLYs. The build selected up to 60,000 points per scene with seed 2026, rounded XYZ
+to 1 mm and retained their reference and predicted labels. The density control
 uses prefixes of this sample, so reference and prediction always show the same
 points. Counts in the guide
 are calculated from the full PLY. The sample is solely for visualization; it
@@ -159,9 +152,3 @@ reference is unassigned, whereas prediction ID -1 is unassigned and
 prediction ID 0 is a valid instance. Keep the source files, offsets, CRS,
 checkpoint and label mappings separately. Instance counts are unique assigned
 IDs in the saved PLY, not necessarily the post-processed counts in the paper.
-
-The comparison generator's focused tests also require `plyfile` and NumPy:
-
-```text
-python -m unittest discover -s tools/tests -p test_model_comparison_examples.py
-```
