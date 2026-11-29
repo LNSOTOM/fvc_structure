@@ -38,10 +38,9 @@ such tiles. Other historical package APIs may silently ignore unknown classes.
 
 For PLYs containing IDs 3/4/5, the current
 [ForestFormer3D exporter](../ForestFormer3D/data/ForAINetV2/load_forainetv2_data.py)
-maps 3/4/5 to 0/1/2. The
-[medium HSM config](../ForestFormer3D/configs/oneformer3d_qs_radius16_qp300_2many_medium_hsm.py)
-names these hummock/shrub/mallee; the base forest config names them
-ground/wood/leaf. The paper associates these corresponding categories, and
+maps 3/4/5 to 0/1/2, meaning hummock/shrub/mallee. The
+[base forest config](../ForestFormer3D/configs/oneformer3d_qs_radius16_qp300_2many.py)
+names these same IDs ground/wood/leaf. The paper associates these corresponding categories, and
 also associates forb with ground. The strict HSM profile rejects forb and
 does not by itself reproduce the complete paper formulation.
 
