@@ -55,6 +55,10 @@ fvc_structure/
 | [doi:10.5281/zenodo.24431573](https://doi.org/10.5281/zenodo.24431573) | Labelled 3D tiles, label-transfer data, split lists, the six pre-trained ForestFormer3D models and their test predictions |
 | [doi:10.5281/zenodo.15036860](https://doi.org/10.5281/zenodo.15036860) | UAS imagery and fractional vegetation cover (FVC) labels |
 
+The released data start at tile level. Phases 1–2 need full-site inputs (the
+georeferenced LiDAR point cloud and an imagery DSM), so use your own data for
+those phases.
+
 ## Environments
 
 | Environment | For | Set up |
@@ -81,7 +85,8 @@ dependencies afresh.
 
 ```
 LiDAR + UAS imagery → DSM → co-registration → 2D tiles + labels
-                          → structure-classified LAS → model inputs → instance + semantic predictions
+                    → ICP tile registration (CloudCompare, outside this repo)
+                    → structure-classified LAS → model inputs → instance + semantic predictions
 ```
 
 Follow the phase links for methods and the handoffs for reproducible commands.
