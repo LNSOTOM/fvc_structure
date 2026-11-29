@@ -146,7 +146,6 @@ fvc_structure/
 │
 ├── tools/                           # Qualitative results viewer app, model-example builder
 ├── docs/                            # Project website (GitHub Pages)
-├── Procfile, wsgi.py                # Deploy the viewer app (gunicorn)
 │
 ├── pyproject.toml                   # fvc3d package metadata
 ├── environment.yml, requirements.txt

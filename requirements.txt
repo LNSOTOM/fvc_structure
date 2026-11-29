@@ -1,1 +1,10 @@
--r ForestFormer3D/app_deploy/requirements.txt
+# Packages for the qualitative results viewer (tools/qualitative_results_app.py).
+# The fvc3d package itself installs from pyproject.toml: pip install fvc3d
+dash==3.1.0
+plotly==6.2.0
+numpy==1.26.4
+laspy[lazrs]==2.5.4
+plyfile==1.1.2
+Pillow==10.4.0
+scipy==1.13.1
+kaleido==0.2.1
