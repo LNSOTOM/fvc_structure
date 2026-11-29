@@ -103,9 +103,6 @@
     h1 { font-size: clamp(2.2rem, 5vw, 3.8rem); line-height: 1.08; letter-spacing: -.04em; max-width: 900px; margin: .25em 0; }
     .lead { max-width: 760px; font-size: 1.12rem; color: #34365b; }
     .hero-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
-    .hero-legend { display: flex; flex-wrap: wrap; gap: 8px 16px; list-style: none; padding: 0; margin: 16px 0 0; font-size: .85rem; }
-    .hero-legend li { display: flex; align-items: center; gap: 6px; }
-    .hero-legend li::before { content: ""; width: .7em; height: .7em; border-radius: 50%; background: var(--class-colour); outline: 1px solid currentColor; }
     .button { display: inline-block; padding: 9px 16px; border: 1px solid var(--accent); border-radius: 6px; color: var(--accent); text-decoration: none; font-weight: 650; }
     .button.primary { background: var(--accent); color: white; }
     .button.primary:hover { color: white; background: #4e1f6e; }
@@ -469,11 +466,6 @@
       <div class="eyebrow">Research workflow guide</div>
       <h1>From 2D labels to 3D vegetation structure</h1>
       <p class="lead">Follow five phases from drone imagery and LiDAR to labelled point clouds and 3D model benchmarks.</p>
-      <ul class="hero-legend" aria-label="Tile 109 vegetation classes">
-        <li style="--class-colour: #1f78b4">Mallee</li>
-        <li style="--class-colour: #fc8d62">Shrub</li>
-        <li style="--class-colour: #ffd92f">Hummock</li>
-      </ul>
       <div class="hero-links">
         <a class="button primary" href="#setup-reproduction-path">Getting Started</a>
         <a class="button" href="https://eartharxiv.org/repository/view/12889/" target="_blank" rel="noopener" title="Preprint on EarthArXiv"><ion-icon name="document-attach-outline" aria-hidden="true"></ion-icon> <span class="label">Preprint</span></a>
@@ -1993,7 +1985,7 @@ print(report.summary())</code></pre></div>
       requestAnimationFrame(spy);
     })();
   </script>
-  <script src="./hero-surface.js?v=cf0690b79e1f"></script>
+  <script src="./hero-surface.js?v=31336bdc0ddb"></script>
   <script src="./figures/model-comparison-data.js"></script>
   <script src="./model-comparison.js"></script>
 </body>
