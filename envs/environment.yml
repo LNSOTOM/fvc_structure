@@ -29,6 +29,7 @@ dependencies:
   - protobuf
   - pyproj
   - dask
+  - pyntcloud  # Phase 5: PLY reading and voxel grids (prepare_lidar.py, lidar_preprocessing/)
   - pip:
       - anywidget==0.6.5
       - iterative-stratification==0.1.9
