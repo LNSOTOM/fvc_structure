@@ -27,7 +27,12 @@ Plyer, A., Le Besnerais, G., & Champagnat, F. (2016). Massively parallel Lucas K
 
 The source code is provided here in matlab and python under a GPL license.
 
-After decompression, this directory contains:
+> **In this repository:** only the GeFolki library code and manual are included, as used by the
+> Phase 2 co-registration scripts. The demonstration datasets (`datasets/`), the `GEFOLKI_TP1`/`TP2`
+> tutorial notebooks and `COREGISTRATION.pdf` are not included; get them from the upstream
+> repository, <https://github.com/aplyer/gefolki>, to run `main.{m, py}` or the mining example.
+
+The upstream distribution contains:
 
 - a directory "datasets" that are used in the demonstration file "main.{m, py}". Origins of the different datasets are described in the readme.txt
 - the different matlab source codes. The demonstration are proposed in the main.m file.
