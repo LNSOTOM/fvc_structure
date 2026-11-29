@@ -18,45 +18,34 @@ rangelands.
 | Run or evaluate the 3D models | [3D deep learning models](#3d-deep-learning-models) |
 | Follow step-by-step instructions | The [research workflow guide](https://lnsotom.github.io/fvc_structure/) |
 
-## Citation
+## Repository layout
 
-If you use this code, please cite the paper that describes it:
+Use the `phase_*` folders to rerun the full pipeline, in order. Each phase
+folder has a `README_*.md` (method) and a `REPRODUCIBILITY.md` (commands and
+handoff).
 
-> Sotomayor, L.N., Lucieer, A., Turner, D., Barthelemy, J., Kattenborn, T. (2026).
-> From 2D labels to 3D structure: Scalable label transfer and benchmarking of 3D
-> vegetation models in rangeland ecosystems. *EarthArXiv* (preprint).
-> https://doi.org/10.31223/X5948M
-
-GitHub's **Cite this repository** button gives the same reference (see [CITATION.cff](CITATION.cff)).
-
-## Data and pre-trained models
-
-| Record | Contents |
-|---|---|
-| [doi:10.5281/zenodo.24431573](https://doi.org/10.5281/zenodo.24431573) | Labelled 3D tiles, label-transfer data, split lists, the six pre-trained ForestFormer3D models and their test predictions |
-| [doi:10.5281/zenodo.15036860](https://doi.org/10.5281/zenodo.15036860) | UAS imagery and fractional vegetation cover (FVC) labels |
-
-## Environments
-
-| Environment | For | Set up |
-|---|---|---|
-| micromamba (conda-compatible, locked) | Phases 1–5 and their notebooks (GDAL, GeoPandas, PDAL) | See below |
-| `uv` (locked) | `fvc3d`; also an alternative for Phases 1–2 | `uv sync --locked` (Python 3.10, from `.python-version`) |
-| Docker | ForestFormer3D and SegmentAnyTree | See [3D deep learning models](#3d-deep-learning-models) |
-
-Create the Phases 1–5 environment with its dependencies:
-
-```bash
-# Install micromamba, a standalone CLI tool to manage conda-compatible environments
-# and packages (no Miniconda or Anaconda needed):
-# https://mamba.readthedocs.io/en/latest/installation/micromamba-installation.html
-micromamba create -f envs/environment.linux-64.lock -n fvc_structure   # exact versions (linux-64)
-micromamba activate fvc_structure
 ```
-
-The lock file pins every package to the tested version. On other platforms,
-`micromamba create -f envs/environment.yml` resolves the same direct
-dependencies afresh.
+fvc_structure/
+├── src/fvc3d/                       # Python API: transfer_labels() and its stages
+├── configs/                         # fvc3d settings (classes.yaml, transfer_labels.yaml)
+├── examples/                        # fvc3d usage example
+│
+├── phase_1_image_processing/        # DSM generation from LAS (PDAL)
+├── phase_2_lidar_coregistration/    # step_0_checks/ (CRS), gefolki/ (optical flow)
+├── phase_3_2D_imagery_prep/         # step_1 tiling, step_2 2D structure labels, step_3 label quality
+├── phase_4_3D_lidar_prep/           # step_1 clipping, step_2 csf_znorm, step_3 structure_class
+├── phase_5_3d_cnn_training/         # lidar_preprocessing/, forestformer_preprocessing/
+│
+├── ForestFormer3D/                  # Third-party model (vendored) + ForAINetV2 experiment docs
+├── SegmentAnyTree/                  # Third-party model (vendored) + inference docs
+│
+├── docs/                            # Project website (GitHub Pages)
+│
+├── envs/                            # Phases 1–5 environment (.yml + linux-64 lock), requirements-viewer.txt
+├── pyproject.toml, uv.lock          # fvc3d package metadata and locked uv environment
+├── CITATION.cff, LICENSE, THIRD_PARTY_NOTICES.md
+└── .github/workflows/               # Publish fvc3d to PyPI on each GitHub release
+```
 
 ## Python API (`fvc3d`)
 
@@ -98,34 +87,27 @@ module and function, and how `fvc3d` differs from `fvc3dstruct` (the paper's
 code; `config={"legacy_crown_clamp": True}` reproduces it exactly), is in the
 [API guide](https://lnsotom.github.io/fvc_structure/#python-api) and [API reference](https://lnsotom.github.io/fvc_structure/#api-reference).
 
-## Repository layout
+## Environments
 
-Start with `src/fvc3d/` if you only need label transfer. Use the `phase_*`
-folders to rerun the full pipeline, in order. Each phase folder has a
-`README_*.md` (method) and a `REPRODUCIBILITY.md` (commands and handoff).
+| Environment | For | Set up |
+|---|---|---|
+| micromamba (conda-compatible, locked) | Phases 1–5 and their notebooks (GDAL, GeoPandas, PDAL) | See below |
+| `uv` (locked) | `fvc3d`; also an alternative for Phases 1–2 | `uv sync --locked` (Python 3.10, from `.python-version`) |
+| Docker | ForestFormer3D and SegmentAnyTree | See [3D deep learning models](#3d-deep-learning-models) |
 
+Create the Phases 1–5 environment with its dependencies:
+
+```bash
+# Install micromamba, a standalone CLI tool to manage conda-compatible environments
+# and packages (no Miniconda or Anaconda needed):
+# https://mamba.readthedocs.io/en/latest/installation/micromamba-installation.html
+micromamba create -f envs/environment.linux-64.lock -n fvc_structure   # exact versions (linux-64)
+micromamba activate fvc_structure
 ```
-fvc_structure/
-├── src/fvc3d/                       # Python API: transfer_labels() and its stages
-├── configs/                         # fvc3d settings (classes.yaml, transfer_labels.yaml)
-├── examples/                        # fvc3d usage example
-│
-├── phase_1_image_processing/        # DSM generation from LAS (PDAL)
-├── phase_2_lidar_coregistration/    # step_0_checks/ (CRS), gefolki/ (optical flow)
-├── phase_3_2D_imagery_prep/         # step_1 tiling, step_2 2D structure labels, step_3 label quality
-├── phase_4_3D_lidar_prep/           # step_1 clipping, step_2 csf_znorm, step_3 structure_class
-├── phase_5_3d_cnn_training/         # lidar_preprocessing/, forestformer_preprocessing/
-│
-├── ForestFormer3D/                  # Third-party model (vendored) + ForAINetV2 experiment docs
-├── SegmentAnyTree/                  # Third-party model (vendored) + inference docs
-│
-├── docs/                            # Project website (GitHub Pages)
-│
-├── envs/                            # Phases 1–5 environment (.yml + linux-64 lock), requirements-viewer.txt
-├── pyproject.toml, uv.lock          # fvc3d package metadata and locked uv environment
-├── CITATION.cff, LICENSE, THIRD_PARTY_NOTICES.md
-└── .github/workflows/               # Publish fvc3d to PyPI on each GitHub release
-```
+
+The lock file pins every package to the tested version. On other platforms,
+`micromamba create -f envs/environment.yml` resolves the same direct
+dependencies afresh.
 
 ## Pipeline phases
 
@@ -135,7 +117,10 @@ LiDAR + UAS imagery → DSM → co-registration → 2D tiles + labels
 ```
 
 Follow the phase links for methods and the handoffs for reproducible commands.
-Phase 4 requires an ICP-registered tile; Phase 2 GeFolki is not ICP.
+Between Phases 2 and 4, each LiDAR tile is also registered to the matching
+RGB dense point-cloud tile with Iterative Closest Point (ICP). In the paper
+this was done in CloudCompare, outside this repository; Phase 4 needs these
+ICP-registered tiles, and Phase 2's GeFolki co-registration alone is not enough.
 
 | Phase | Output | Handoff |
 |---|---|---|
@@ -151,7 +136,6 @@ Step and package docs:
 - Phase 3 — [structure classification of 2D labels](phase_3_2D_imagery_prep/step_2_structure_2D_labels/README.md)
 - Phase 4 — [step 1 clipping](phase_4_3D_lidar_prep/step_1_clipping/README_phase4_step1.md) · [step 2 CSF + `Z_norm`](phase_4_3D_lidar_prep/step_2_csf_znorm/README_phase4_step2.md) · [step 3 workflow](phase_4_3D_lidar_prep/step_3_structure_class/README_phase4_step3.md) · [`fvc3dstruct` API](phase_4_3D_lidar_prep/step_3_structure_class/fvc3dstruct/README.md)
 - Phase 5 — [`lidar_preprocessing` package](phase_5_3d_cnn_training/lidar_preprocessing/README.md)
-
 
 ## 3D deep learning models
 
@@ -178,6 +162,24 @@ weights, so the only difference between them is the initialisation.
 
 - [Environment setup / Docker](SegmentAnyTree/README.md)
 - [Multi-GPU Docker inference and metrics](SegmentAnyTree/README_ForAINetV2_multi_gpu_inference.md)
+
+## Data and pre-trained models
+
+| Record | Contents |
+|---|---|
+| [doi:10.5281/zenodo.24431573](https://doi.org/10.5281/zenodo.24431573) | Labelled 3D tiles, label-transfer data, split lists, the six pre-trained ForestFormer3D models and their test predictions |
+| [doi:10.5281/zenodo.15036860](https://doi.org/10.5281/zenodo.15036860) | UAS imagery and fractional vegetation cover (FVC) labels |
+
+## Citation
+
+If you use this code, please cite the paper that describes it:
+
+> Sotomayor, L.N., Lucieer, A., Turner, D., Barthelemy, J., Kattenborn, T. (2026).
+> From 2D labels to 3D structure: Scalable label transfer and benchmarking of 3D
+> vegetation models in rangeland ecosystems. *EarthArXiv* (preprint).
+> https://doi.org/10.31223/X5948M
+
+GitHub's **Cite this repository** button gives the same reference (see [CITATION.cff](CITATION.cff)).
 
 ## Licence
 
