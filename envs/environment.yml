@@ -1,62 +1,49 @@
+# Environment for Phases 3–5 (2D imagery prep, 3D LiDAR prep, model input prep).
+#
+# Exact, tested versions: envs/environment.linux-64.lock (use that to reproduce).
+# This file lists the direct dependencies only, for other platforms or updates.
+#
+#   micromamba create -f envs/environment.linux-64.lock -n fvc_structure   # exact (linux-64)
+#   micromamba create -f envs/environment.yml                              # resolve afresh
+#   micromamba activate fvc_structure
+#
+# Not included: fvc3d and Phases 1–2 use uv (pyproject.toml, uv.lock), and
+# ForestFormer3D/SegmentAnyTree, including batch_load_ForAINetV2_data.py,
+# run in their Docker images.
 name: fvc_structure
 channels:
   - conda-forge
   - nodefaults
-  - pytorch
-  - nvidia
 dependencies:
   - python=3.10
   - pip
+  # Geospatial rasters and vectors (Phases 3–4)
   - gdal
   - rasterio
   - geopandas
-  - scikit-learn
-  - pdal
-  - matplotlib
+  - shapely
+  - pyproj
+  # Point clouds (Phases 4–5)
+  - pdal            # command-line tool
+  - python-pdal     # Python bindings (import pdal)
+  - laspy
+  - lazrs-python    # LAZ compression backend for laspy
+  - pyntcloud
+  - plyfile
+  # Numerics and processing
   - numpy<2.0
-  - pandas
   - scipy
-  - seaborn
+  - scikit-image
+  - pandas<3        # pyntcloud 0.3.1 is not tested with pandas 3
+  - dask
+  - distributed     # dask scheduler used by the Phase 4 runners
+  - pyyaml
+  - tqdm
+  # Figures and notebooks
+  - matplotlib
+  - pillow
+  - plotly
+  - pyvista
   - jupyterlab
   - ipykernel
-  - tqdm
-  - pyyaml
-  - mkl=2023.2.0
-  - numexpr>=2.8.4
-  - scikit-image
   - ipympl
-  - pillow
-  - protobuf
-  - pyproj
-  - dask
-  - laspy  # Phases 4–5: LAS/LAZ reading and writing
-  - lazrs-python  # LAZ compression backend for laspy
-  - pyntcloud  # Phase 5: PLY reading and voxel grids (prepare_lidar.py, lidar_preprocessing/)
-  - pip:
-      - anywidget==0.6.5
-      - iterative-stratification==0.1.9
-      - leafmap==0.35.11
-      - lonboard==0.3.0
-      - opencv-python==4.11.0.86
-      - palettable==3.3.3
-      - pyarrow==13.0.0
-      - python-dotenv==1.0.1
-      - torch-summary==1.4.5
-      - torchmetrics==1.4.0
-      - triton==2.2.0
-      - nvidia-ml-py3
-      - albumentations
-      - open3d
-      - tensorflow==2.17
-      - tensorboard==2.17
-
-
-# Optional, with the environment active: GPU PyTorch (CUDA 11.8)
-#   conda install pytorch=2.3.1 pytorch-lightning=2.3.3 torchaudio=2.3.1 \
-#     torchvision=0.18.1 torchmetrics=1.4.0 pytorch-cuda=11.8 \
-#     -c nvidia -c pytorch -c conda-forge
-#
-# If PROJ cannot find its database, with the environment active:
-#   conda install proj proj-data -c conda-forge
-#   mkdir -p "$CONDA_PREFIX/etc/conda/activate.d"
-#   echo 'export PROJ_LIB=$CONDA_PREFIX/share/proj' > "$CONDA_PREFIX/etc/conda/activate.d/env_vars.sh"

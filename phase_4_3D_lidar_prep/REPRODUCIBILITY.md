@@ -18,19 +18,21 @@ origins, resolution, extents and visual overlays before using the results.
 
 ## Environment
 
-The Phase 1–2 `uv` environment is not sufficient. For example, create a
-separate conda environment with PDAL's executable and Python bindings:
+The Phase 1–2 `uv` environment is not sufficient. Use the shared Phases 3–5
+environment, which includes PDAL's executable and Python bindings (see
+[Phase 3](../phase_3_2D_imagery_prep/REPRODUCIBILITY.md#environment)):
 
 ```text
-conda create -n fvc-phase4 -c conda-forge python=3.10 pdal python-pdal laspy rasterio pyproj numpy scipy scikit-image pyyaml dask distributed
-conda activate fvc-phase4
+micromamba create -f envs/environment.linux-64.lock -n fvc_structure
+micromamba activate fvc_structure
 python -c "import pdal, laspy, rasterio, pyproj, scipy, skimage, yaml, dask, distributed; print('Phase 4 imports OK')"
 pdal --version
 ```
 
 Confirm that the PDAL installation includes `filters.csf` and
-`filters.colorization` (for example, `pdal --drivers`). Record the environment
-export, input versions and config with each run. Use Windows paths with
+`filters.colorization` (for example, `pdal --drivers`). Record the input
+versions and config with each run, and the environment export if you did not
+use the lock file. Use Windows paths with
 Windows Python, and Linux/WSL paths with Linux/WSL Python. Quote Windows
 paths with single quotes in YAML.
 

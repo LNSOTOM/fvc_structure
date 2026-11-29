@@ -554,9 +554,9 @@
             <tbody>
               <tr><th scope="row"><a href="#phase-1">1. DSM generation</a></th><td>Shared uv environment, plus the PDAL program</td><td>Steps 1–4 below</td></tr>
               <tr><th scope="row"><a href="#phase-2">2. Co-registration</a></th><td>Shared uv environment</td><td>Steps 1–3 below</td></tr>
-              <tr><th scope="row"><a href="#phase-3">3. 2D imagery prep</a></th><td>Separate geospatial environment (GDAL, GeoPandas, Rasterio)</td><td><a href="https://github.com/LNSOTOM/fvc_structure/blob/main/phase_3_2D_imagery_prep/REPRODUCIBILITY.md" target="_blank" rel="noopener">Phase 3 setup guide</a></td></tr>
-              <tr><th scope="row"><a href="#phase-4">4. 3D LiDAR prep</a></th><td>Geospatial environment with PDAL and its Python bindings, <strong>or <code>fvc3d</code> in the shared uv environment</strong> (no PDAL)</td><td><a href="https://github.com/LNSOTOM/fvc_structure/blob/main/phase_4_3D_lidar_prep/REPRODUCIBILITY.md" target="_blank" rel="noopener">Phase 4 setup guide</a> or <a href="#python-api">Quick start</a></td></tr>
-              <tr><th scope="row"><a href="#phase-5">5. Model input prep</a></th><td>Separate conda environment, <code>fvc-phase5</code></td><td><a href="https://github.com/LNSOTOM/fvc_structure/blob/main/phase_5_3d_cnn_training/REPRODUCIBILITY.md" target="_blank" rel="noopener">Phase 5 setup guide</a></td></tr>
+              <tr><th scope="row"><a href="#phase-3">3. 2D imagery prep</a></th><td>Phases 3–5 micromamba environment, <code>fvc_structure</code> (GDAL, GeoPandas, Rasterio)</td><td><a href="https://github.com/LNSOTOM/fvc_structure/blob/main/phase_3_2D_imagery_prep/REPRODUCIBILITY.md" target="_blank" rel="noopener">Phase 3 setup guide</a></td></tr>
+              <tr><th scope="row"><a href="#phase-4">4. 3D LiDAR prep</a></th><td>Phases 3–5 micromamba environment, <code>fvc_structure</code> (includes PDAL and its Python bindings), <strong>or <code>fvc3d</code> in the shared uv environment</strong> (no PDAL)</td><td><a href="https://github.com/LNSOTOM/fvc_structure/blob/main/phase_4_3D_lidar_prep/REPRODUCIBILITY.md" target="_blank" rel="noopener">Phase 4 setup guide</a> or <a href="#python-api">Quick start</a></td></tr>
+              <tr><th scope="row"><a href="#phase-5">5. Model input prep</a></th><td>Phases 3–5 micromamba environment, <code>fvc_structure</code></td><td><a href="https://github.com/LNSOTOM/fvc_structure/blob/main/phase_5_3d_cnn_training/REPRODUCIBILITY.md" target="_blank" rel="noopener">Phase 5 setup guide</a></td></tr>
               <tr><th scope="row"><a href="#models">3D deep learning models and experiments</a></th><td>Linux with an NVIDIA GPU and Docker</td><td><a href="#models">3D deep learning models</a></td></tr>
             </tbody>
           </table>
@@ -643,7 +643,7 @@ uv run python phase_2_lidar_coregistration/gefolki/python_myscripts/align_lidar_
         <p>For the study inputs, see the <a href="https://doi.org/10.5281/zenodo.15036860">Calperum imagery</a> and the <a href="https://doi.org/10.5281/zenodo.24431573">published polygons and masks</a> in folders <code>1_structure_annotations_shp</code> and <code>2_structure_label_raster</code>.</p>
 
         <h3 id="phase-3-set-up-phase-3">1. Set up Phase 3</h3>
-        <p>Phase 3 uses a separate environment with GDAL, GeoPandas and Rasterio. Follow the <a href="https://github.com/LNSOTOM/fvc_structure/blob/main/phase_3_2D_imagery_prep/REPRODUCIBILITY.md" target="_blank" rel="noopener">Phase 3 setup guide</a>, then activate it in your terminal.</p>
+        <p>Phases 3–5 share one environment with GDAL, GeoPandas, Rasterio and PDAL, created with micromamba from <code>envs/environment.linux-64.lock</code>. Follow the <a href="https://github.com/LNSOTOM/fvc_structure/blob/main/phase_3_2D_imagery_prep/REPRODUCIBILITY.md" target="_blank" rel="noopener">Phase 3 setup guide</a>, then activate it in your terminal.</p>
         <h3 id="phase-3-configure-a-job">2. Configure a job</h3>
         <p>From the repository root, copy the template and replace every path. Set the 1 cm reference directory and filename pattern to match your annotation tile IDs. Use new output directories.</p>
         <div class="command" data-label="Phase 3 config"><pre><code>cp phase_3_2D_imagery_prep/configs/imagery_prep_job.example.yml phase_3_2D_imagery_prep/configs/imagery_prep_job.local.yml</code></pre></div>
@@ -666,7 +666,7 @@ uv run python phase_2_lidar_coregistration/gefolki/python_myscripts/align_lidar_
         <p>To run label transfer on the published, height-normalized tile, use the <a href="#api-try"><code>fvc3d</code> Calperum example</a>. To run the historical workflow, follow the steps below.</p>
 
         <h3 id="phase-4-set-up-phase-4">1. Set up Phase 4</h3>
-        <p>Create and activate the PDAL environment from the <a href="https://github.com/LNSOTOM/fvc_structure/blob/main/phase_4_3D_lidar_prep/REPRODUCIBILITY.md" target="_blank" rel="noopener">Phase 4 setup guide</a>.</p>
+        <p>Activate the Phases 3–5 <code>fvc_structure</code> environment (it includes PDAL); see the <a href="https://github.com/LNSOTOM/fvc_structure/blob/main/phase_4_3D_lidar_prep/REPRODUCIBILITY.md" target="_blank" rel="noopener">Phase 4 setup guide</a>.</p>
         <h3 id="phase-4-configure-a-tile">2. Configure a tile</h3>
         <p>From the repository root, copy the template and set the tile, mask, predictor and output paths.</p>
         <div class="command" data-label="Phase 4 config"><pre><code>cp phase_4_3D_lidar_prep/configs/lidar_prep_job.example.yml phase_4_3D_lidar_prep/configs/lidar_prep_job.local.yml</code></pre></div>
@@ -708,7 +708,7 @@ uv run python phase_2_lidar_coregistration/gefolki/python_myscripts/align_lidar_
         <p>Convert a Phase 4 LAS tile with <code>Z_norm</code> and <code>treeID</code> into a local-coordinate PLY and an XYZ offset. For the study tiles, use <code>6_fused_3d_labels</code> from the <a href="https://doi.org/10.5281/zenodo.24431573" target="_blank" rel="noopener">Calperum archive on Zenodo</a>.</p>
 
         <h3 id="phase-5-set-up-phase-5">1. Set up the environment</h3>
-        <p>Create and activate the <code>fvc-phase5</code> environment using the <a href="https://github.com/LNSOTOM/fvc_structure/blob/main/phase_5_3d_cnn_training/REPRODUCIBILITY.md" target="_blank" rel="noopener">Phase 5 reproducibility guide</a>.</p>
+        <p>Activate the Phases 3–5 <code>fvc_structure</code> environment; see the <a href="https://github.com/LNSOTOM/fvc_structure/blob/main/phase_5_3d_cnn_training/REPRODUCIBILITY.md" target="_blank" rel="noopener">Phase 5 reproducibility guide</a>.</p>
 
         <h3 id="phase-5-configure-a-tile">2. Configure a tile</h3>
         <p>From the repository root, copy the template and edit the paths. Use <code>historical_five_class</code> to reproduce the released PLY tiles. Use <code>three_class_hsm</code> for hummock, shrub and mallee tiles. It rejects forb and woody debris.</p>

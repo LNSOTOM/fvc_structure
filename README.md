@@ -41,8 +41,22 @@ GitHub's **Cite this repository** button gives the same reference (see [CITATION
 | Environment | For | Set up |
 |---|---|---|
 | `uv` (locked) | `fvc3d`, Phases 1–2, notebooks | `uv sync --locked` (Python 3.10, from `.python-version`) |
-| conda | Phases 3–5 (GDAL, GeoPandas, PDAL) | `conda env create -f envs/environment.yml` |
+| micromamba (conda-compatible, locked) | Phases 3–5 (GDAL, GeoPandas, PDAL) | See below |
 | Docker | ForestFormer3D and SegmentAnyTree | See [3D deep learning models](#3d-deep-learning-models) |
+
+Rebuild the conda environment with its dependencies:
+
+```bash
+# 1. Install Miniconda (not Anaconda): https://docs.anaconda.com/miniconda/
+# 2. Install micromamba, a standalone CLI tool to manage conda-compatible
+#    environments and packages: https://mamba.readthedocs.io/en/latest/installation/micromamba-installation.html
+micromamba create -f envs/environment.linux-64.lock -n fvc_structure   # exact versions (linux-64)
+micromamba activate fvc_structure
+```
+
+The lock file pins every package to the tested version. On other platforms,
+`micromamba create -f envs/environment.yml` resolves the same direct
+dependencies afresh.
 
 ## Python API (`fvc3d`)
 
@@ -158,7 +172,7 @@ fvc_structure/
 │
 ├── docs/                            # Project website (GitHub Pages)
 │
-├── envs/                            # environment.yml (conda, Phases 3–5), requirements-viewer.txt
+├── envs/                            # Phases 3–5 environment (.yml + linux-64 lock), requirements-viewer.txt
 ├── pyproject.toml, uv.lock          # fvc3d package metadata and locked uv environment
 ├── CITATION.cff, LICENSE, THIRD_PARTY_NOTICES.md
 └── .github/workflows/               # Publish fvc3d to PyPI on each GitHub release
