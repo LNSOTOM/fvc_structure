@@ -103,35 +103,11 @@ jupyter notebook notebooks/01_create_dsm_from_las.ipynb
 
 ## Dependencies
 
-### uv environment
+### micromamba environment (recommended)
 
-For the DSM workflow, use the project `pyproject.toml` with `uv`:
-
-```bash
-curl -LsSf https://astral.sh/uv/install.sh | sh
-```
-
-Then install the Python environment:
-
-```bash
-uv sync
-```
-
-Run the reusable script inside that environment:
-
-```bash
-uv run python phase_1_image_processing/dsm_lidar.py \
-    --config phase_1_image_processing/configs/dsm_job.example.yml \
-    --estimate-only
-```
-
-Register the notebook kernel:
-
-```bash
-uv run python -m ipykernel install --user --name fvc-structure-dsm --display-name "fvc-structure-dsm"
-```
-
-`uv` installs the Python packages used by the script and notebook. The `pdal` command-line executable must also be available on `PATH`. If it is not already installed, it comes with the repository's Phases 3–5 micromamba environment; activate that environment, then run the `uv` commands as usual (they keep using the `uv` environment's Python):
+The repository's micromamba environment for Phases 1–5 includes the Python
+packages for the script and notebook and the `pdal` executable. From the
+repository root:
 
 ```bash
 micromamba create -f envs/environment.linux-64.lock -n fvc_structure   # once
@@ -139,10 +115,37 @@ micromamba activate fvc_structure
 pdal --version
 ```
 
-Optional for 3D visualization:
+Run the reusable script:
 
 ```bash
-uv add open3d
+python phase_1_image_processing/dsm_lidar.py \
+    --config phase_1_image_processing/configs/dsm_job.example.yml \
+    --estimate-only
+```
+
+Register the notebook kernel:
+
+```bash
+python -m ipykernel install --user --name fvc-structure-dsm --display-name "fvc-structure-dsm"
+```
+
+### uv environment (alternative)
+
+`uv` installs the same Python packages from `pyproject.toml`, but not the
+`pdal` executable, which must then be on `PATH` (for example, by also
+activating the micromamba environment). Install `uv` and the environment, then
+prefix the commands above with `uv run`:
+
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
+uv sync --locked
+uv run python phase_1_image_processing/dsm_lidar.py --config phase_1_image_processing/configs/dsm_job.example.yml --estimate-only
+```
+
+Optional for 3D visualization, with the environment active:
+
+```bash
+micromamba install -c conda-forge open3d   # with uv: uv add open3d
 ```
 
 ## Supported Sensors

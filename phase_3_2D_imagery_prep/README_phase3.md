@@ -142,7 +142,7 @@ Other unrecognized values are removed when a type column is present; see the han
 
 ## Dependencies
 
-Phases 3–5 share one locked micromamba environment with GDAL, Rasterio and
+Phases 1–5 share one locked micromamba environment with GDAL, Rasterio and
 GeoPandas; see the [handoff](REPRODUCIBILITY.md#environment). From the
 repository root:
 

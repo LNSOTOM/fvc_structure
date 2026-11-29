@@ -47,9 +47,10 @@ logs and software versions with the results.
 
 ## Environment
 
-Phases 3–5 share one environment. The shared `uv` environment for Phases 1–2
-does not include GeoPandas or the GDAL Python bindings. From the repository
-root, create it from the lock file (exact versions, linux-64) and activate it:
+Phases 1–5 share one micromamba environment. The `uv` environment does not
+include GeoPandas or the GDAL Python bindings, so it cannot be used here. From
+the repository root, create it from the lock file (exact versions, linux-64)
+and activate it:
 
 ```text
 micromamba create -f envs/environment.linux-64.lock -n fvc_structure

@@ -1,4 +1,5 @@
-# Environment for Phases 3–5 (2D imagery prep, 3D LiDAR prep, model input prep).
+# Environment for Phases 1–5 (DSM, co-registration, 2D imagery prep, 3D LiDAR prep,
+# model input prep).
 #
 # Exact, tested versions: envs/environment.linux-64.lock (use that to reproduce).
 # This file lists the direct dependencies only, for other platforms or updates.
@@ -7,9 +8,9 @@
 #   micromamba create -f envs/environment.yml                              # resolve afresh
 #   micromamba activate fvc_structure
 #
-# Not included: fvc3d and Phases 1–2 use uv (pyproject.toml, uv.lock), and
-# ForestFormer3D/SegmentAnyTree, including batch_load_ForAINetV2_data.py,
-# run in their Docker images.
+# Not included: fvc3d, which uses uv (pyproject.toml, uv.lock; uv is also an
+# alternative for Phases 1–2), and ForestFormer3D/SegmentAnyTree, including
+# batch_load_ForAINetV2_data.py, which run in their Docker images.
 name: fvc_structure
 channels:
   - conda-forge

@@ -73,8 +73,10 @@ python align_lidar_with_flow_l1.py --config ../../configs/coregistration_job.loc
 
 ## Dependencies
 
-Install the shared Python environment with `uv sync`; see
-[REPRODUCIBILITY.md](REPRODUCIBILITY.md) for setup and usage.
+Use the repository's micromamba environment for Phases 1–5
+(`micromamba create -f envs/environment.linux-64.lock -n fvc_structure`), or
+`uv sync --locked` as an alternative; see
+[REPRODUCIBILITY.md](REPRODUCIBILITY.md#environment-setup) for setup and usage.
 
 ## GeFolki Algorithm
 
