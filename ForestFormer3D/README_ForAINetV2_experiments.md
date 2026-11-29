@@ -30,7 +30,7 @@ Sections titled **Recorded results** are outputs from past runs kept for compari
 |---|---|
 | Working directory | `/workspace` (repo mounted inside the container) |
 | Evaluation config | `/workspace/configs/oneformer3d_qs_radius16_qp300_2many.py` |
-| Training config | `/workspace/configs/exp2_finetune_l1_eval_gt.py` |
+| Training config | `/workspace/configs/oneformer3d_radius16_qp300_2many_exp2_finetune_l1_eval_gt.py` |
 | Forest-pretrained init | `/workspace/work_dirs/clean_forestformer/epoch_3000_fix.pth` |
 | Cache — Experiment 1 | `forainetv2_instance_data_forest` (already in the repo) |
 | Cache — Experiments 2 and 3 | `forainetv2_instance_data_exp2A` (built in [E2A.3](#e2a3--export-the-exp2a-instance-data-cache)) |
@@ -89,7 +89,7 @@ ff_eval () {     # SPLIT SCENE_LIST PLY_DIR TAG WORK_DIR CKPT   (paths relative 
 ff_train () {    # WORK_DIR [extra --cfg-options ...]
   local wd=$1; shift
   bash /workspace/tools/dist_train.sh \
-    /workspace/configs/exp2_finetune_l1_eval_gt.py \
+    /workspace/configs/oneformer3d_radius16_qp300_2many_exp2_finetune_l1_eval_gt.py \
     7 \
     --work-dir "/workspace/work_dirs/$wd" \
     --cfg-options "$@" $PREFIX_OPTS
@@ -636,7 +636,7 @@ done
 # Experiment 3 — Training from scratch
 
 Same data and splits as Experiment 2A, but **no** forest-pretrained weights: `load_from=None`
-overrides the `load_from` set by `configs/exp2_finetune_l1_eval_gt.py`, so weights are randomly
+overrides the `load_from` set by `configs/oneformer3d_radius16_qp300_2many_exp2_finetune_l1_eval_gt.py`, so weights are randomly
 initialized. `PREFIX_OPTS` (from `use_cache`) pins `data_prefix` to the exp2A cache.
 
 ```bash
