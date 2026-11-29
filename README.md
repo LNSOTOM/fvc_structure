@@ -13,9 +13,10 @@ rangelands.
 
 | If you want to… | Go to |
 |---|---|
-| Label your own point cloud from a 2D label raster | [Python API (`fvc3d`)](#python-api-fvc3d): `pip install fvc3d` |
+| Get the study data and pre-trained models | [Data and pre-trained models](#data-and-pre-trained-models) |
 | Reproduce the paper's data preparation | [Pipeline phases](#pipeline-phases), Phases 1–5 |
 | Run or evaluate the 3D models | [3D deep learning models](#3d-deep-learning-models) |
+| Label your own point cloud from a 2D label raster | [Python API (`fvc3d`)](#python-api-fvc3d): `pip install fvc3d` |
 | Follow step-by-step instructions | The [research workflow guide](https://lnsotom.github.io/fvc_structure/) |
 
 ## Repository layout
@@ -47,45 +48,12 @@ fvc_structure/
 └── .github/workflows/               # Publish fvc3d to PyPI on each GitHub release
 ```
 
-## Python API (`fvc3d`)
+## Data and pre-trained models
 
-`fvc3d` turns a 2D label raster and a LiDAR point cloud into a labelled 3D
-point cloud in one call, using the paper's Phase 4 label-transfer method.
-
-```bash
-pip install fvc3d   # Python 3.10 or newer; in a clone, uv sync --locked
-```
-
-```python
-from fvc3d import transfer_labels
-
-result = transfer_labels(
-    labels="growth_forms.tif",        # LAS codes 64–68; class_map="paper" for the published 0–4 rasters
-    point_cloud="lidar.laz",          # same CRS, already co-registered to the imagery
-    output="labelled_vegetation.laz",
-    validate_alignment=True,          # raises AlignmentError if CRS, overlap or offset fail
-)
-print(result.summary())
-```
-
-- **Classes:** the paper's five growth forms by default (forb, woody debris,
-  grass hummock, shrub, mallee). Use your own with
-  `classes="my_classes.yaml"` (copy [configs/classes.yaml](configs/classes.yaml)),
-  or `classes="FOR-instanceV2"` for the ground/wood/leaf classes used in the
-  model experiments.
-- **Point cloud:** needs height above ground: a `Z_norm` dimension, ground
-  points classified as 2, or a ground-only file passed as `ground=`.
-- **Output:** LAS/LAZ with `classification`, `Z_norm` and a `treeID` per
-  mallee crown.
-- **Settings:** the defaults are the paper's; override them with a `config`
-  dict or [configs/transfer_labels.yaml](configs/transfer_labels.yaml).
-- **Examples:** [examples/transfer_labels.py](examples/transfer_labels.py) for
-  one tile or a folder of tiles.
-
-Full documentation, including the class tables, the alignment check, every
-module and function, and how `fvc3d` differs from `fvc3dstruct` (the paper's
-code; `config={"legacy_crown_clamp": True}` reproduces it exactly), is in the
-[API guide](https://lnsotom.github.io/fvc_structure/#python-api) and [API reference](https://lnsotom.github.io/fvc_structure/#api-reference).
+| Record | Contents |
+|---|---|
+| [doi:10.5281/zenodo.24431573](https://doi.org/10.5281/zenodo.24431573) | Labelled 3D tiles, label-transfer data, split lists, the six pre-trained ForestFormer3D models and their test predictions |
+| [doi:10.5281/zenodo.15036860](https://doi.org/10.5281/zenodo.15036860) | UAS imagery and fractional vegetation cover (FVC) labels |
 
 ## Environments
 
@@ -163,12 +131,45 @@ weights, so the only difference between them is the initialisation.
 - [Environment setup / Docker](SegmentAnyTree/README.md)
 - [Multi-GPU Docker inference and metrics](SegmentAnyTree/README_ForAINetV2_multi_gpu_inference.md)
 
-## Data and pre-trained models
+## Python API (`fvc3d`)
 
-| Record | Contents |
-|---|---|
-| [doi:10.5281/zenodo.24431573](https://doi.org/10.5281/zenodo.24431573) | Labelled 3D tiles, label-transfer data, split lists, the six pre-trained ForestFormer3D models and their test predictions |
-| [doi:10.5281/zenodo.15036860](https://doi.org/10.5281/zenodo.15036860) | UAS imagery and fractional vegetation cover (FVC) labels |
+`fvc3d` turns a 2D label raster and a LiDAR point cloud into a labelled 3D
+point cloud in one call, using the paper's Phase 4 label-transfer method.
+
+```bash
+pip install fvc3d   # Python 3.10 or newer; in a clone, uv sync --locked
+```
+
+```python
+from fvc3d import transfer_labels
+
+result = transfer_labels(
+    labels="growth_forms.tif",        # LAS codes 64–68; class_map="paper" for the published 0–4 rasters
+    point_cloud="lidar.laz",          # same CRS, already co-registered to the imagery
+    output="labelled_vegetation.laz",
+    validate_alignment=True,          # raises AlignmentError if CRS, overlap or offset fail
+)
+print(result.summary())
+```
+
+- **Classes:** the paper's five growth forms by default (forb, woody debris,
+  grass hummock, shrub, mallee). Use your own with
+  `classes="my_classes.yaml"` (copy [configs/classes.yaml](configs/classes.yaml)),
+  or `classes="FOR-instanceV2"` for the ground/wood/leaf classes used in the
+  model experiments.
+- **Point cloud:** needs height above ground: a `Z_norm` dimension, ground
+  points classified as 2, or a ground-only file passed as `ground=`.
+- **Output:** LAS/LAZ with `classification`, `Z_norm` and a `treeID` per
+  mallee crown.
+- **Settings:** the defaults are the paper's; override them with a `config`
+  dict or [configs/transfer_labels.yaml](configs/transfer_labels.yaml).
+- **Examples:** [examples/transfer_labels.py](examples/transfer_labels.py) for
+  one tile or a folder of tiles.
+
+Full documentation, including the class tables, the alignment check, every
+module and function, and how `fvc3d` differs from `fvc3dstruct` (the paper's
+code; `config={"legacy_crown_clamp": True}` reproduces it exactly), is in the
+[API guide](https://lnsotom.github.io/fvc_structure/#python-api) and [API reference](https://lnsotom.github.io/fvc_structure/#api-reference).
 
 ## Citation
 
