@@ -1,18 +1,8 @@
-[![fvcStructureRangeland3D — Transfer vegetation labels from drone imagery to LiDAR point clouds and benchmark 3D models in rangelands.](https://raw.githubusercontent.com/LNSOTOM/fvc_structure/ffe000592fff334becb03190e23fd594fab01610/docs/figures/fvc-structure-header.png)](https://lnsotom.github.io/fvc_structure/#top)
+[![fvcStructureRangeland3D — Transfer vegetation labels from drone imagery to LiDAR point clouds and benchmark 3D models in rangelands. Tile 109 is shown by elevation, vegetation class, and final mallee crown instance.](https://raw.githubusercontent.com/LNSOTOM/fvc_structure/648509ada6396ba13c4165dfa2e04ae5db55c38e/docs/figures/fvc-structure-header.png)](https://lnsotom.github.io/fvc_structure/#top)
 
 [![PyPI](https://img.shields.io/pypi/v/fvc3d)](https://pypi.org/project/fvc3d/)
 [![Python](https://img.shields.io/pypi/pyversions/fvc3d)](https://pypi.org/project/fvc3d/)
 [![License: MIT](https://img.shields.io/pypi/l/fvc3d)](LICENSE)
-
-## Figure 9. Three-stage label transfer
-
-<img src="https://raw.githubusercontent.com/LNSOTOM/fvc_structure/ffe000592fff334becb03190e23fd594fab01610/docs/figures/fvc-structure-figure-9.png" alt="Three paired panels show multispectral overlays and LiDAR point clouds for initial label transfer, refined vegetation classes, and final mallee crown instances." width="100%">
-
-Figure 9 shows how labels move from the 2D structural mask to the 3D LiDAR point cloud on a representative medium-site validation tile.
-
-- **A. Initial Cartesian voxel transfer.** The mask shows woody debris, hummock, shrub, and mallee over the multispectral tile. The LiDAR cloud is colored by absolute elevation `Z` in metres.
-- **B. Refined structural labels.** The updated overlay and 3D cloud show the retained hummock, shrub, and mallee classes after refinement.
-- **C. Final mallee crown instances.** The multispectral overlay shows 56 watershed crown detections. The 3D cloud is colored by final `treeID` and shows 54 retained instances.
 
 **Where to start**
 
