@@ -1,4 +1,4 @@
-<img src="docs/figures/fvc-structure-header.png" alt="Calperum tile 109 LiDAR point cloud coloured by elevation over a shaded wireframe grid" width="100%">
+<img src="docs/figures/fvc-structure-header.png?v=e0ef547" alt="Calperum tile 109 LiDAR point cloud coloured by elevation over a shaded wireframe grid" width="100%">
 
 # fvcStructureRangeland3D
 
