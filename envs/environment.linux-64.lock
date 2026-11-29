@@ -1,5 +1,6 @@
 # Exact environment for Phases 3–5 of fvc_structure (linux-64), with MD5 checksums.
-# Generated from envs/environment.yml and tested with the Phase 3, 4 and 5 tests.
+# It also covers Phases 1–2 (xarray, rioxarray and the pdal program are included).
+# Generated from envs/environment.yml and tested with the Phase 2, 3, 4 and 5 tests.
 # Create:   micromamba create -f envs/environment.linux-64.lock -n fvc_structure
 # Activate: micromamba activate fvc_structure
 # Regenerate after changing environment.yml:
@@ -485,6 +486,8 @@ https://conda.anaconda.org/conda-forge/noarch/pyvista-0.48.4-pyhd8ed1ab_1.conda#
 https://conda.anaconda.org/conda-forge/linux-64/pywavelets-1.8.0-py310hf462985_0.conda#4c441eff2be2e65bd67765c5642051c5
 https://conda.anaconda.org/conda-forge/noarch/snuggs-1.4.7-pyhd8ed1ab_2.conda#9aa358575bbd4be126eaa5e0039f835c
 https://conda.anaconda.org/conda-forge/linux-64/rasterio-1.4.3-py310hf3df72b_2.conda#f49be99a09b5e9286b8f58e12d44ee5d
+https://conda.anaconda.org/conda-forge/noarch/xarray-2025.6.1-pyhd8ed1ab_1.conda#145c6f2ac90174d9ad1a2a51b9d7c1dd
+https://conda.anaconda.org/conda-forge/noarch/rioxarray-0.19.0-pyhd8ed1ab_0.conda#047d060dab87bd3de52bbbd6c6e9b5e4
 https://conda.anaconda.org/conda-forge/noarch/tifffile-2020.6.3-py_0.tar.bz2#1fb771bb25b2eecbc73abf5143fa35bd
 https://conda.anaconda.org/conda-forge/linux-64/scikit-image-0.20.0-py310h9b08913_1.conda#014e04c3f172ee9cf6815dd3af9ab648
 https://conda.anaconda.org/conda-forge/noarch/tqdm-4.70.0-pyh8f84b5b_0.conda#00953c3b729e03b0ae21f49fdf3441bb
