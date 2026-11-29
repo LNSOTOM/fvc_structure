@@ -97,8 +97,9 @@
     .hero { position: relative; overflow: hidden; background: #98e8de; border-bottom: 1px solid #45a9a9; }
     .hero-inner { position: relative; max-width: 1200px; margin: auto; padding: 52px 28px 44px; }
     .hero-surface { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
-      -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.25) 38%, #000 72%);
-              mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.25) 38%, #000 72%); }
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.15) 50%, #000 80%);
+              mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.15) 50%, #000 80%); }
+    .hero-surface-caption { position: absolute; right: 20px; bottom: 12px; font-size: .72rem; color: var(--muted); opacity: .8; pointer-events: none; }
     .eyebrow { color: var(--accent); font-size: .76rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
     h1 { font-size: clamp(2.2rem, 5vw, 3.8rem); line-height: 1.08; letter-spacing: -.04em; max-width: 900px; margin: .25em 0; }
     .lead { max-width: 760px; font-size: 1.12rem; color: #34365b; }
@@ -459,6 +460,7 @@
 
   <div class="hero" id="top">
     <canvas class="hero-surface" aria-hidden="true"></canvas>
+    <span class="hero-surface-caption" aria-hidden="true">Canopy surface · Calperum tile 192 (UAS LiDAR)</span>
     <div class="hero-inner">
       <div class="eyebrow">Research workflow guide</div>
       <h1>From 2D labels to 3D vegetation structure</h1>
