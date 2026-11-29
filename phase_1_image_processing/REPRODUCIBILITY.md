@@ -34,10 +34,6 @@ The script starts after direct georeferencing is complete. A new user must provi
 2. A writable DSM output directory.
 3. Site metadata for the config file, such as `site_id`, `product_level`, `sensor`, and acquisition `datetime`.
 
-Upstream conversion and georeferencing of raw sensor data (HySpex/Ouster/APX) is handled in the
-[remote_sensing-analytics DSM package](https://github.com/UQ-Drones-CRP/remote_sensing-analytics/blob/main/sensors_data/hyspec/dsm_package/dsm/README_phase1.md)
-and is out of scope here.
-
 ## Environment Setup
 
 Use the repository's micromamba environment for Phases 1–5. It includes the
