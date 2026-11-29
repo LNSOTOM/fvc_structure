@@ -1,4 +1,4 @@
-[![fvcStructureRangeland3D — Transfer vegetation labels from drone imagery to LiDAR point clouds and benchmark 3D models in rangelands. Tile 109 is shown by absolute elevation (59.45–65.07 m) after initial Cartesian voxel transfer, growth form class, and final mallee crown instance.](https://raw.githubusercontent.com/LNSOTOM/fvc_structure/689c999cd5610c99637f8cc64cd5bede2f134971/docs/figures/fvc-structure-header.png)](https://lnsotom.github.io/fvc_structure/#top)
+[![fvcStructureRangeland3D — Transfer vegetation labels from drone imagery to LiDAR point clouds and benchmark 3D models in rangelands. Tile 109 is shown by absolute elevation (59.45–65.07 m) after initial Cartesian voxel transfer, growth form class, and final mallee crown instance.](https://raw.githubusercontent.com/LNSOTOM/fvc_structure/5fb7f83b8ee700f4c3bddf9d6f7a9fd69971cdfb/docs/figures/fvc-structure-header.png)](https://lnsotom.github.io/fvc_structure/#top)
 
 [![PyPI](https://img.shields.io/pypi/v/fvc3d)](https://pypi.org/project/fvc3d/)
 [![Python](https://img.shields.io/pypi/pyversions/fvc3d)](https://pypi.org/project/fvc3d/)
