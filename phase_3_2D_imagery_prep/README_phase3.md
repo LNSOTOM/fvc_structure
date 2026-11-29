@@ -142,8 +142,13 @@ Other unrecognized values are removed when a type column is present; see the han
 
 ## Dependencies
 
+Phases 3–5 share one locked micromamba environment with GDAL, Rasterio and
+GeoPandas; see the [handoff](REPRODUCIBILITY.md#environment). From the
+repository root:
+
 ```bash
-conda install -c conda-forge gdal rasterio geopandas
+micromamba create -f envs/environment.linux-64.lock -n fvc_structure
+micromamba activate fvc_structure
 ```
 
 ## Outputs

@@ -112,9 +112,13 @@ This project supports two PDAL-based ground filters:
 
 ## Dependencies
 
+Phases 3–5 share one locked micromamba environment, which includes PDAL and
+its Python bindings, laspy, Rasterio, SciPy, scikit-image, Dask and tqdm; see
+the [handoff](REPRODUCIBILITY.md#environment). From the repository root:
+
 ```bash
-conda install -c conda-forge pdal laspy rasterio numpy scipy scikit-image
-pip install dask[distributed] tqdm
+micromamba create -f envs/environment.linux-64.lock -n fvc_structure
+micromamba activate fvc_structure
 ```
 
 ## Outputs
