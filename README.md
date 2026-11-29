@@ -60,20 +60,18 @@ dependencies afresh.
 
 ## Python API (`fvc3d`)
 
-The `fvc3d` package turns a label raster and a LiDAR point cloud into a
-labelled 3D point cloud in one call. It runs the Phase 4 label-transfer method.
+`fvc3d` turns a 2D label raster and a LiDAR point cloud into a labelled 3D
+point cloud in one call, using the paper's Phase 4 label-transfer method.
 
 ```bash
-pip install fvc3d   # Python 3.10 or newer
+pip install fvc3d   # Python 3.10 or newer; in a clone, uv sync --locked
 ```
-
-In a clone of this repository, `uv sync` installs it too.
 
 ```python
 from fvc3d import transfer_labels
 
 result = transfer_labels(
-    labels="growth_forms.tif",        # codes 64–68; class_map="paper" for the published 0–4 rasters
+    labels="growth_forms.tif",        # LAS codes 64–68; class_map="paper" for the published 0–4 rasters
     point_cloud="lidar.laz",          # same CRS, already co-registered to the imagery
     output="labelled_vegetation.laz",
     validate_alignment=True,          # raises AlignmentError if CRS, overlap or offset fail
@@ -81,73 +79,24 @@ result = transfer_labels(
 print(result.summary())
 ```
 
-**The paper's classes** are the five growth forms (paper Tables 2 and 4), the
-defaults:
+- **Classes:** the paper's five growth forms by default (forb, woody debris,
+  grass hummock, shrub, mallee). Use your own with
+  `classes="my_classes.yaml"` (copy [configs/classes.yaml](configs/classes.yaml)),
+  or `classes="FOR-instanceV2"` for the ground/wood/leaf classes used in the
+  model experiments.
+- **Point cloud:** needs height above ground: a `Z_norm` dimension, ground
+  points classified as 2, or a ground-only file passed as `ground=`.
+- **Output:** LAS/LAZ with `classification`, `Z_norm` and a `treeID` per
+  mallee crown.
+- **Settings:** the defaults are the paper's; override them with a `config`
+  dict or [configs/transfer_labels.yaml](configs/transfer_labels.yaml).
+- **Examples:** [examples/transfer_labels.py](examples/transfer_labels.py) for
+  one tile or a folder of tiles.
 
-| Growth form | Raster ID | LAS code | Name in `fvc3d` | Height range |
-|---|---|---|---|---|
-| Forb (FO) | 0 | 64 | `forb` | 0.00–0.40 m |
-| Woody debris (WD) | 1 | 65 | `woody_debris` | 0.05–5.00 m |
-| Grass hummock (GH) | 2 | 66 | `hummock` | 0.00–0.80 m |
-| Shrub (SH) | 3 | 67 | `shrub` | 0.40–3.00 m |
-| Mallee (MA) | 4 | 68 | `mallee` | 1.50–8.00 m |
-
-**Inputs.** The raster uses the LAS codes 64–68. For the published rasters on
-Zenodo, which use the raster IDs 0–4, pass `class_map="paper"`; for other codes
-pass a dict such as `{1: "shrub", 2: "mallee"}`. The point cloud needs height
-above ground: a `Z_norm` dimension, ground points classified as 2, or a
-ground-only file passed as `ground=`.
-
-**Your own classes.** The paper's five growth forms are the default. For
-other classes, copy [configs/classes.yaml](configs/classes.yaml), edit the
-codes, names, height ranges and crown class, and pass
-`classes="my_classes.yaml"`. `class_map` maps your raster values to those
-class names.
-
-**Growth form vs FOR-instanceV2.** For the model experiments only, the paper
-aligned the growth forms to the classes of FOR-instanceV2, the forest dataset
-ForestFormer3D is trained on. `classes="FOR-instanceV2"` runs the method on
-the growth forms and writes these classes instead:
-
-| Growth form (paper class) | FOR-instanceV2 class | LAS code | ForestFormer3D model ID |
-|---|---|---|---|
-| Forb, grass hummock | ground | 1 | 0 |
-| Shrub | wood | 2 | 1 |
-| Mallee | leaf | 3 | 2 |
-| Woody debris | none: merged into mallee above 0.5 m, otherwise dropped | | |
-
-**Output.** The LAS/LAZ file holds the labelled points, with `classification`,
-`Z_norm` and a `treeID` for each mallee crown. Pass `keep="all"` to keep
-every point.
-
-**Alignment check.** `fvc3d` does not co-register data; see Phase 2 for that.
-The check needs the same projected CRS in metres and overlapping data. It also
-measures the horizontal offset between the LiDAR canopy (Z_norm ≥ 1 m) and
-the mallee labels, and fails above `max_shift` (default 0.50 m, i.e. 10 pixels at 5 cm).
-
-**Settings.** Pass a `config` dict or a YAML file
-([configs/transfer_labels.yaml](configs/transfer_labels.yaml)). The defaults
-are the paper's, including `"auto"` crown detection, the setting behind the
-published outputs.
-
-| Module | What it does |
-|---|---|
-| `fvc3d.io` | Read label rasters and LAS/LAZ; write labelled LAS/LAZ |
-| `fvc3d.registration` | `check_alignment()`: CRS, overlap and canopy offset |
-| `fvc3d.label_transfer` | Label points from the raster, compute `Z_norm`, voxel majority vote |
-| `fvc3d.refinement` | Class height ranges, watershed crowns, polar refinement, consolidation |
-| `fvc3d.quality_control` | The paper's diagnostics: voxel-level label agreement, height plausibility of refined classes, crown-instance retention |
-| `fvc3d.pipeline` | `transfer_labels()` for files; `fuse_labels()` for arrays in memory |
-| `fvc3d.plot` | Quick-look figures: `summary`, `labels`, `points`, `crowns`, `heights`, `alignment` (needs `pip install "fvc3d[plot]"`) |
-
-See [examples/transfer_labels.py](examples/transfer_labels.py) for one tile or
-a folder of tiles.
-
-`fvc3d` gives the same labels as `fvc3dstruct` (the code behind the paper),
-with one fix. In `fvc3dstruct`, points beyond the crown-detection grid can
-take an edge crown's ID, and the crown vote can then turn them into mallee.
-`fvc3d` gives them no crown. On tile 109 this affects 274 ground points. Set
-`config={"legacy_crown_clamp": True}` to reproduce `fvc3dstruct` exactly.
+Full documentation, including the class tables, the alignment check, every
+module and function, and how `fvc3d` differs from `fvc3dstruct` (the paper's
+code; `config={"legacy_crown_clamp": True}` reproduces it exactly), is in the
+[API guide](https://lnsotom.github.io/fvc_structure/#python-api) and [API reference](https://lnsotom.github.io/fvc_structure/#api-reference).
 
 ## Repository layout
 
