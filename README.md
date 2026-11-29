@@ -1,14 +1,4 @@
-<table>
-  <tr>
-    <td width="57%" align="right" valign="middle">
-      <img src="docs/figures/fvc-structure-header.png?v=e0ef547" alt="Calperum tile 109 LiDAR point cloud coloured by elevation over a shaded wireframe grid" width="100%">
-    </td>
-    <td width="43%" valign="middle">
-      <h1><a href="https://lnsotom.github.io/fvc_structure/#top">fvcStructureRangeland3D</a></h1>
-      <p>Transfer 2D vegetation growth-form labels from drone imagery to LiDAR point clouds and benchmark 3D models in semi-arid rangelands.</p>
-    </td>
-  </tr>
-</table>
+[![fvcStructureRangeland3D — Transfer 2D vegetation labels from drone imagery to LiDAR point clouds and benchmark 3D models in rangelands.](docs/figures/fvc-structure-header.png?v=f97410b51863)](https://lnsotom.github.io/fvc_structure/#top)
 
 [![PyPI](https://img.shields.io/pypi/v/fvc3d)](https://pypi.org/project/fvc3d/)
 [![Python](https://img.shields.io/pypi/pyversions/fvc3d)](https://pypi.org/project/fvc3d/)
