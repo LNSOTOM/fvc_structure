@@ -1,8 +1,8 @@
 # Phase 1: DSM Generation
 
 Create a digital surface model (DSM) from a georeferenced `.las` or `.laz` point cloud. Upstream sensor
-conversion, trajectory processing and georeferencing (HySpex/Ouster/APX) are handled in the
-[remote_sensing-analytics DSM package](https://github.com/UQ-Drones-CRP/remote_sensing-analytics/blob/main/sensors_data/hyspec/dsm_package/dsm/README_phase1.md).
+conversion, trajectory processing and georeferencing (HySpex/Ouster/APX) happen before this
+phase and are not part of this repository.
 
 ## Method
 
