@@ -1,5 +1,4 @@
-# Exact environment for Phases 3–5 of fvc_structure (linux-64), with MD5 checksums.
-# It also covers Phases 1–2 (xarray, rioxarray and the pdal program are included).
+# Exact environment for Phases 1–5 of fvc_structure (linux-64), with MD5 checksums.
 # Generated from envs/environment.yml and tested with the Phase 2, 3, 4 and 5 tests.
 # Create:   micromamba create -f envs/environment.linux-64.lock -n fvc_structure
 # Activate: micromamba activate fvc_structure

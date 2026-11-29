@@ -62,7 +62,7 @@ conversion; do not interchange the two without validating labels.
 
 ## Environment
 
-Use the shared Phases 3–5 environment (see
+Use the shared Phases 1–5 micromamba environment (see
 [Phase 3](../phase_3_2D_imagery_prep/REPRODUCIBILITY.md#environment)):
 
 ```text

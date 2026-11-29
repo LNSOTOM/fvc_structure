@@ -18,8 +18,8 @@ origins, resolution, extents and visual overlays before using the results.
 
 ## Environment
 
-The Phase 1–2 `uv` environment is not sufficient. Use the shared Phases 3–5
-environment, which includes PDAL's executable and Python bindings (see
+The `uv` environment is not sufficient. Use the shared Phases 1–5
+micromamba environment, which includes PDAL's executable and Python bindings (see
 [Phase 3](../phase_3_2D_imagery_prep/REPRODUCIBILITY.md#environment)):
 
 ```text

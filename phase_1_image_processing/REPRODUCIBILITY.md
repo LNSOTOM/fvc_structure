@@ -40,32 +40,20 @@ and is out of scope here.
 
 ## Environment Setup
 
-Install `uv` if needed:
-
-```bash
-curl -LsSf https://astral.sh/uv/install.sh | sh
-```
-
-Create the Python environment from the repository root:
-
-```bash
-uv sync
-```
-
-Install the external PDAL executable if it is not already available on `PATH`.
-It comes with the repository's Phases 3–5 micromamba environment; activate that
-environment, then run the `uv` commands as usual:
+Use the repository's micromamba environment for Phases 1–5. It includes the
+Python packages for the script and notebook and the `pdal` executable. From the
+repository root:
 
 ```bash
 micromamba create -f envs/environment.linux-64.lock -n fvc_structure   # once
 micromamba activate fvc_structure
-```
-
-Check that PDAL is visible:
-
-```bash
 pdal --version
 ```
+
+**Alternative: `uv`.** `uv sync --locked` also installs the Phase 1 Python
+packages, but not the `pdal` executable, which must then be on `PATH` (for
+example, by also activating the micromamba environment). With `uv`, prefix the
+`python` commands below with `uv run`.
 
 ## Configure A DSM Job
 
@@ -100,7 +88,7 @@ Keep `datetime` quoted so YAML treats it as a string.
 Estimate before writing a DSM:
 
 ```bash
-uv run python phase_1_image_processing/dsm_lidar.py \
+python phase_1_image_processing/dsm_lidar.py \
     --config phase_1_image_processing/configs/dsm_job.local.yml \
     --estimate-only
 ```
@@ -108,14 +96,14 @@ uv run python phase_1_image_processing/dsm_lidar.py \
 Create the DSM:
 
 ```bash
-uv run python phase_1_image_processing/dsm_lidar.py \
+python phase_1_image_processing/dsm_lidar.py \
     --config phase_1_image_processing/configs/dsm_job.local.yml
 ```
 
 Override resolution without editing the config:
 
 ```bash
-uv run python phase_1_image_processing/dsm_lidar.py \
+python phase_1_image_processing/dsm_lidar.py \
     --config phase_1_image_processing/configs/dsm_job.local.yml \
     --resolution 0.05
 ```
@@ -127,10 +115,10 @@ Edit those paths in the local config before running the notebook's sequential
 batch cell. The command-line script processes the single `job` section only;
 it does not run the batch.
 
-Register the `uv` environment as a Jupyter kernel:
+Register the environment as a Jupyter kernel:
 
 ```bash
-uv run python -m ipykernel install --user \
+python -m ipykernel install --user \
     --name fvc-structure-dsm \
     --display-name "fvc-structure-dsm"
 ```

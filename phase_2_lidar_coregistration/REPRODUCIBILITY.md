@@ -45,13 +45,17 @@ All rasters must share the same CRS (check with `step_0_checks/crs.py` first).
 
 ## Environment Setup
 
-From the repository root:
+Use the repository's micromamba environment for Phases 1–5. From the
+repository root:
 
 ```bash
-uv sync
+micromamba create -f envs/environment.linux-64.lock -n fvc_structure   # once
+micromamba activate fvc_structure
 ```
 
-The Phase 2 Python dependencies are included in the shared `pyproject.toml`.
+**Alternative: `uv`.** `uv sync --locked` also installs the Phase 2 Python
+dependencies (from the shared `pyproject.toml`). With `uv`, prefix the
+`python` commands below with `uv run`.
 
 ## Configure A Co-registration Job
 
@@ -82,13 +86,13 @@ site + one LiDAR pass; use the `_l1` or `_l2` script matching the pass):
 cd phase_2_lidar_coregistration/gefolki/python_myscripts
 
 # 1. Resample the LiDAR DSM onto the imagery DSM grid
-uv run python gefolki_preprocess.py --config ../../configs/coregistration_job.local.yml
+python gefolki_preprocess.py --config ../../configs/coregistration_job.local.yml
 
 # 2. Compute GeFolki optical flow (choose the variant for the pass)
-uv run python gefolki_flow_l2.py --config ../../configs/coregistration_job.local.yml
+python gefolki_flow_l2.py --config ../../configs/coregistration_job.local.yml
 
 # 3. Apply the flow to the point cloud
-uv run python align_lidar_with_flow_l2.py --config ../../configs/coregistration_job.local.yml
+python align_lidar_with_flow_l2.py --config ../../configs/coregistration_job.local.yml
 ```
 
 Alternatively set the config once:

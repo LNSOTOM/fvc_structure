@@ -112,7 +112,7 @@ This project supports two PDAL-based ground filters:
 
 ## Dependencies
 
-Phases 3–5 share one locked micromamba environment, which includes PDAL and
+Phases 1–5 share one locked micromamba environment, which includes PDAL and
 its Python bindings, laspy, Rasterio, SciPy, scikit-image, Dask and tqdm; see
 the [handoff](REPRODUCIBILITY.md#environment). From the repository root:
 

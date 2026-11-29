@@ -40,11 +40,11 @@ GitHub's **Cite this repository** button gives the same reference (see [CITATION
 
 | Environment | For | Set up |
 |---|---|---|
-| `uv` (locked) | `fvc3d`, Phases 1–2, notebooks | `uv sync --locked` (Python 3.10, from `.python-version`) |
-| micromamba (conda-compatible, locked) | Phases 3–5 (GDAL, GeoPandas, PDAL) | See below |
+| micromamba (conda-compatible, locked) | Phases 1–5 and their notebooks (GDAL, GeoPandas, PDAL) | See below |
+| `uv` (locked) | `fvc3d`; also an alternative for Phases 1–2 | `uv sync --locked` (Python 3.10, from `.python-version`) |
 | Docker | ForestFormer3D and SegmentAnyTree | See [3D deep learning models](#3d-deep-learning-models) |
 
-Rebuild the conda environment with its dependencies:
+Create the Phases 1–5 environment with its dependencies:
 
 ```bash
 # Install micromamba, a standalone CLI tool to manage conda-compatible environments
@@ -172,7 +172,7 @@ fvc_structure/
 │
 ├── docs/                            # Project website (GitHub Pages)
 │
-├── envs/                            # Phases 3–5 environment (.yml + linux-64 lock), requirements-viewer.txt
+├── envs/                            # Phases 1–5 environment (.yml + linux-64 lock), requirements-viewer.txt
 ├── pyproject.toml, uv.lock          # fvc3d package metadata and locked uv environment
 ├── CITATION.cff, LICENSE, THIRD_PARTY_NOTICES.md
 └── .github/workflows/               # Publish fvc3d to PyPI on each GitHub release
