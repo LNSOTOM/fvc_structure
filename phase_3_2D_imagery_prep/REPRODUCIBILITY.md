@@ -49,7 +49,7 @@ logs and software versions with the results.
 
 Use an environment with Python 3.10, GDAL Python bindings and `gdalwarp`,
 Rasterio, GeoPandas, Shapely, NumPy, Pandas and SciPy. The repository's
-[`environment.yml`](../environment.yml) lists these, but is not a locked
+[`envs/environment.yml`](../envs/environment.yml) lists these, but is not a locked
 cross-platform environment. The shared `uv` environment for Phases 1–2 does
 not include GeoPandas or the GDAL Python bindings. After activating the
 environment to be used, check:
