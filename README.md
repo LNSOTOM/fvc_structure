@@ -47,9 +47,9 @@ GitHub's **Cite this repository** button gives the same reference (see [CITATION
 Rebuild the conda environment with its dependencies:
 
 ```bash
-# 1. Install Miniconda (not Anaconda): https://docs.anaconda.com/miniconda/
-# 2. Install micromamba, a standalone CLI tool to manage conda-compatible
-#    environments and packages: https://mamba.readthedocs.io/en/latest/installation/micromamba-installation.html
+# Install micromamba, a standalone CLI tool to manage conda-compatible environments
+# and packages (no Miniconda or Anaconda needed):
+# https://mamba.readthedocs.io/en/latest/installation/micromamba-installation.html
 micromamba create -f envs/environment.linux-64.lock -n fvc_structure   # exact versions (linux-64)
 micromamba activate fvc_structure
 ```
