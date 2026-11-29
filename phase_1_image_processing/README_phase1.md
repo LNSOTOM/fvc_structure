@@ -131,10 +131,12 @@ Register the notebook kernel:
 uv run python -m ipykernel install --user --name fvc-structure-dsm --display-name "fvc-structure-dsm"
 ```
 
-`uv` installs the Python packages used by the script and notebook. The `pdal` command-line executable must also be available on `PATH`. If it is not already installed, use conda/mamba for the geospatial system packages:
+`uv` installs the Python packages used by the script and notebook. The `pdal` command-line executable must also be available on `PATH`. If it is not already installed, it comes with the repository's Phases 3–5 micromamba environment; activate that environment, then run the `uv` commands as usual (they keep using the `uv` environment's Python):
 
 ```bash
-conda install -c conda-forge pdal python-pdal gdal laspy rasterio matplotlib
+micromamba create -f envs/environment.linux-64.lock -n fvc_structure   # once
+micromamba activate fvc_structure
+pdal --version
 ```
 
 Optional for 3D visualization:

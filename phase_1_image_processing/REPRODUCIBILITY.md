@@ -52,10 +52,13 @@ Create the Python environment from the repository root:
 uv sync
 ```
 
-Install the external PDAL executable if it is not already available on `PATH`:
+Install the external PDAL executable if it is not already available on `PATH`.
+It comes with the repository's Phases 3–5 micromamba environment; activate that
+environment, then run the `uv` commands as usual:
 
 ```bash
-conda install -c conda-forge pdal python-pdal gdal laspy rasterio matplotlib
+micromamba create -f envs/environment.linux-64.lock -n fvc_structure   # once
+micromamba activate fvc_structure
 ```
 
 Check that PDAL is visible:
