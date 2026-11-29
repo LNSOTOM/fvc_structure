@@ -13,11 +13,11 @@ rangelands.
 
 | If you want to… | Go to |
 |---|---|
+| Follow step-by-step instructions | The [research workflow guide](https://lnsotom.github.io/fvc_structure/) |
 | Get the study data and pre-trained models | [Data and pre-trained models](#data-and-pre-trained-models) |
 | Reproduce the paper's data preparation | [Pipeline phases](#pipeline-phases), Phases 1–5 |
 | Run or evaluate the 3D models | [3D deep learning models](#3d-deep-learning-models) |
 | Label your own point cloud from a 2D label raster | [Python API (`fvc3d`)](#python-api-fvc3d): `pip install fvc3d` |
-| Follow step-by-step instructions | The [research workflow guide](https://lnsotom.github.io/fvc_structure/) |
 
 ## Repository layout
 
@@ -27,9 +27,7 @@ handoff).
 
 ```
 fvc_structure/
-├── src/fvc3d/                       # Python API: transfer_labels() and its stages
-├── configs/                         # fvc3d settings (classes.yaml, transfer_labels.yaml)
-├── examples/                        # fvc3d usage example
+├── envs/                            # Phases 1–5 environment (.yml + linux-64 lock), requirements-viewer.txt
 │
 ├── phase_1_image_processing/        # DSM generation from LAS (PDAL)
 ├── phase_2_lidar_coregistration/    # step_0_checks/ (CRS), gefolki/ (optical flow)
@@ -40,10 +38,12 @@ fvc_structure/
 ├── ForestFormer3D/                  # Third-party model (vendored) + ForAINetV2 experiment docs
 ├── SegmentAnyTree/                  # Third-party model (vendored) + inference docs
 │
-├── docs/                            # Project website (GitHub Pages)
-│
-├── envs/                            # Phases 1–5 environment (.yml + linux-64 lock), requirements-viewer.txt
+├── src/fvc3d/                       # Python API: transfer_labels() and its stages
+├── configs/                         # fvc3d settings (classes.yaml, transfer_labels.yaml)
+├── examples/                        # fvc3d usage example
 ├── pyproject.toml, uv.lock          # fvc3d package metadata and locked uv environment
+│
+├── docs/                            # Project website (GitHub Pages)
 ├── CITATION.cff, LICENSE, THIRD_PARTY_NOTICES.md
 └── .github/workflows/               # Publish fvc3d to PyPI on each GitHub release
 ```
