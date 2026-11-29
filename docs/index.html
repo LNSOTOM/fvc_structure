@@ -516,7 +516,7 @@
           <a href="#phase-1"><strong>01 | DSM generation</strong><span>Georeferenced LAS/LAZ to a DSM GeoTIFF.</span></a>
           <a href="#phase-2"><strong>02 | Co-registration</strong><span>Align LiDAR to imagery with optical flow.</span></a>
           <a href="#phase-3"><strong>03 | 2D imagery prep</strong><span>Prepare predictor tiles and structure masks.</span></a>
-          <a href="#phase-4" class="with-package"><strong>04 | 3D LiDAR prep <em class="badge">fvc3d</em></strong><span>Use ICP-registered tiles to create classified point clouds, or run <code>fvc3d.transfer_labels()</code> in one call.</span></a>
+          <a href="#phase-4" class="with-package"><strong>04 | 3D LiDAR prep <em class="badge">fvc3d</em></strong><span>Transfer the 2D masks onto ICP-registered LiDAR tiles; <code>fvc3d.transfer_labels()</code> runs this step in one call.</span></a>
           <a href="#phase-5"><strong>05 | Model input prep</strong><span>Prepare local-coordinate PLY files and verify labels.</span></a>
           <a href="#models"><strong>3D deep learning models</strong><span>Prepare datasets, run inference or training, and evaluate predictions.</span></a>
         </div>
@@ -580,10 +580,8 @@
         <div class="command" data-label="Check Python version"><pre><code>python --version</code></pre></div>
         <div class="command" data-label="Check processing libraries"><pre><code>python -c "from osgeo import gdal; import numpy, rasterio, geopandas, scipy, skimage, laspy, pdal, xarray, rioxarray, yaml; print('Dependencies OK')"</code></pre></div>
         <p>Expect <code>Python 3.10</code> and <code>Dependencies OK</code>. On macOS or Windows, create it with <code>micromamba create -f envs/environment.yml</code> instead, which resolves the same packages afresh. To use the <code>fvc3d</code> package, or as an alternative for Phases 1–2, <a href="https://docs.astral.sh/uv/getting-started/installation/" target="_blank" rel="noopener">uv</a> installs it from <code>uv.lock</code> with <code>uv sync --locked</code>; prefix the Phase 1–2 commands with <code>uv run</code> in that case.</p>
-        <h3 id="setup-check-pdal-for-phase-1">4. Check PDAL for Phase 1</h3>
-        <p>DSM generation also needs the external <code>pdal</code> executable. It is included in the environment from step 3 (see the <a href="https://github.com/LNSOTOM/fvc_structure/blob/main/phase_1_image_processing/REPRODUCIBILITY.md" target="_blank" rel="noopener">Phase 1 setup guide</a>); check that it is on the terminal's PATH:</p>
+        <p id="setup-check-pdal-for-phase-1">Phases 1 and 4 also run the external <code>pdal</code> executable, which the environment includes. Check that it is on the terminal's PATH:</p>
         <div class="command" data-label="Check PDAL"><pre><code>pdal --version</code></pre></div>
-        <p>Phase 2 does not require the PDAL executable.</p>
         <div class="note"><strong>Paths are machine-specific.</strong> The example configs contain placeholders or site-specific paths. Copy and edit them for your own data; on Windows and WSL use paths appropriate to the environment running Python.</div>
         <p><a class="button" href="#phase-1">Continue to Phase 1</a></p>
       </section>
@@ -657,7 +655,7 @@ python phase_2_lidar_coregistration/gefolki/python_myscripts/align_lidar_with_fl
           <p>Replace <code>all</code> with <code>tile</code>, <code>stack</code>, <code>classify</code>, <code>rasterize</code> and <code>downsample</code>, running them in order. Use new output paths when rerunning a stage.</p>
           <p>The label QA guide covers polygon overlaps, raster agreement, centroid shifts and ±5 cm boundary sensitivity. <a href="https://github.com/LNSOTOM/fvc_structure/blob/main/phase_3_2D_imagery_prep/step_3_label_quality/README.md">Label QA guide</a>.</p>
         </details>
-        <p><strong>Next.</strong> Take the 5 cm growth-form masks and matching predictor grids into <a href="#phase-4">Phase 4</a> with LiDAR tiles for the same footprints.</p>
+        <p><strong>Next.</strong> Take the 5 cm growth-form masks and matching predictor grids into <a href="#phase-4">Phase 4</a> with ICP-registered LiDAR tiles for the same footprints (registered outside this repository; see <a href="#phase-2">Phase 2</a>).</p>
       </section>
 
       <section id="phase-4" class="phase">
