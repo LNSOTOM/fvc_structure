@@ -1,4 +1,4 @@
-[![fvcStructureRangeland3D — Transfer vegetation labels from drone imagery to LiDAR point clouds and benchmark 3D models in rangelands. Tile 109 is shown by elevation, vegetation class, and final mallee crown instance.](https://raw.githubusercontent.com/LNSOTOM/fvc_structure/648509ada6396ba13c4165dfa2e04ae5db55c38e/docs/figures/fvc-structure-header.png)](https://lnsotom.github.io/fvc_structure/#top)
+[![fvcStructureRangeland3D — Transfer vegetation labels from drone imagery to LiDAR point clouds and benchmark 3D models in rangelands. Tile 109 is shown by elevation, vegetation class, and final mallee crown instance.](https://raw.githubusercontent.com/LNSOTOM/fvc_structure/da47c4dba0cb773e77ac699890844a1fde948e32/docs/figures/fvc-structure-header.png)](https://lnsotom.github.io/fvc_structure/#top)
 
 [![PyPI](https://img.shields.io/pypi/v/fvc3d)](https://pypi.org/project/fvc3d/)
 [![Python](https://img.shields.io/pypi/pyversions/fvc3d)](https://pypi.org/project/fvc3d/)
