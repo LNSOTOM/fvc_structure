@@ -47,10 +47,10 @@ does not by itself reproduce the complete paper formulation.
 The exporter maps an exact PLY set 1/4/5 to 0/1/2, but leaves a mixed set
 1/3/4/5 unchanged, and leaves a set containing only 1 unchanged. Thus
 `historical_five_class` is not a general paper-compatible three-class
-export. Some evaluation configs, including
-[medium-to-GWL](../ForestFormer3D/configs/oneformer3d_qs_radius16_qp300_2many_medium_to_gwl.py)
-and [four-class evaluation](../ForestFormer3D/configs/oneformer3d_qs_radius16_qp300_2many_gwl_eval4gt.py),
-map shrub to ground, contrary to the paper's common formulation. No code or
+export. Some earlier evaluation configs, including the
+[four-class evaluation](../ForestFormer3D/configs/oneformer3d_qs_radius16_qp300_2many_gwl_eval4gt.py)
+and a medium-to-ground/wood/leaf remap, map shrub to ground, contrary to the
+paper's common formulation. No code or
 config mapping has been changed here. Inspect actual exported IDs and any
 subsequent transforms for each tile; do not assume three numeric IDs alone
 establish matching semantics. Confirm the selected dataset, exporter,
