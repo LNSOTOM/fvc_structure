@@ -191,10 +191,10 @@ Surveillance and Landscapes teams, Ben Sparrow, Poornima Sivanandam and Juan
 Carlos Montes-Herrera for drone operations and data processing, and the
 Australian Landscape Trust for site access.
 
-We also acknowledge the developers of [ForestFormer3D](https://bxiang233.github.io/FF3D/)
-(Xiang et al., 2025) and [SegmentAnyTree](https://github.com/SmartForest-no/SegmentAnyTree)
-([Wielgosz et al., 2024](https://doi.org/10.1016/j.rse.2024.114367)) for the models
-used in the experiments.
+**Models used in the experiments**: we acknowledge their developers.
+
+- [ForestFormer3D](https://bxiang233.github.io/FF3D/) (Xiang et al., 2025)
+- [SegmentAnyTree](https://github.com/SmartForest-no/SegmentAnyTree) ([Wielgosz et al., 2024](https://doi.org/10.1016/j.rse.2024.114367))
 
 ## Licence
 
