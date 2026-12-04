@@ -47,8 +47,8 @@ fvc_structure/
 
 | Record | Contents |
 |---|---|
-| [doi:10.5281/zenodo.24431573](https://doi.org/10.5281/zenodo.24431573) | Labelled 3D tiles, label-transfer data, split lists, the six pre-trained ForestFormer3D models and their test predictions |
-| [doi:10.5281/zenodo.15036860](https://doi.org/10.5281/zenodo.15036860) | UAS imagery and fractional vegetation cover (FVC) labels |
+| [doi:10.5281/zenodo.15036860](https://doi.org/10.5281/zenodo.15036860) | UAS imagery and fractional vegetation cover (FVC) labels, released with [Sotomayor et al. (2025)](https://doi.org/10.1007/s10980-025-02193-y). These 2D labels are the input to the label transfer. |
+| [doi:10.5281/zenodo.24431573](https://doi.org/10.5281/zenodo.24431573) | Labelled 3D tiles produced by transferring those 2D labels to LiDAR, plus label-transfer data, split lists, the six pre-trained ForestFormer3D models and their test predictions |
 
 The released data start at tile level. Phases 1–2 need full-site inputs (the
 georeferenced LiDAR point cloud and an imagery DSM), so use your own data for

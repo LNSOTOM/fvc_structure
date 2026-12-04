@@ -78,8 +78,8 @@ fvc3d.plot.crowns(result)                                # one colour per treeID
 - Guide: https://lnsotom.github.io/fvc_structure/
 - Source and research workflow: https://github.com/LNSOTOM/fvc_structure
 - Paper (preprint, accepted in ISPRS Open Journal of Photogrammetry and Remote Sensing): https://doi.org/10.31223/X5948M
-- Data and models: https://doi.org/10.5281/zenodo.24431573 ·
-  UAS imagery and labels: https://doi.org/10.5281/zenodo.15036860
+- UAS imagery and 2D labels (input to the label transfer): https://doi.org/10.5281/zenodo.15036860
+- Labelled 3D tiles and models: https://doi.org/10.5281/zenodo.24431573
 
 ## Citation
 
