@@ -21,7 +21,7 @@ uses the notebook's mapping in both profiles:
 | Mallee (MA) | 4 | 68 | 5 | Leaf | 2 |
 | Background | — | 0 | Excluded, count reported | Not a growth-form class | Excluded |
 
-The preprint's Sections 3.2 and 4.1 retain native growth-form classes during
+The paper's Sections 3.2 and 4.1 retain native growth-form classes during
 2D-to-3D transfer and use ground/wood/leaf for the shared experimental
 formulation. This is a structural correspondence for modelling, not literal
 bare-ground, wood-material or leaf-material annotation. In its fusion rules,

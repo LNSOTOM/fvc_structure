@@ -27,7 +27,7 @@ The historical workflow documented in the
    classes 0–4 to 64–68; 255 remains NoData.
 6. Assess the delivered polygons, 1 cm labels, 5 cm labels and predictor grids.
 
-The preprint's five native classes are forb (FO, 0), woody debris (WD, 1),
+The paper's five native classes are forb (FO, 0), woody debris (WD, 1),
 grass hummock (GH, 2), shrub (SH, 3) and mallee (MA, 4). After remapping,
 these are 64–68 in the 5 cm mask and corresponding LAS classifications.
 NoData 255 is not a class. These five growth-form labels are distinct from the
