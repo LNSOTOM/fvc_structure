@@ -88,7 +88,8 @@ If you use `fvc3d`, please cite the paper:
 > Sotomayor, L.N., Lucieer, A., Turner, D., Barthelemy, J., Kattenborn, T.
 > (2026). From 2D labels to 3D structure: Scalable label transfer and
 > benchmarking of 3D vegetation models in rangeland ecosystems. EarthArXiv
-> (preprint; accepted in ISPRS Open Journal of Photogrammetry and Remote Sensing). https://doi.org/10.31223/X5948M
+> (preprint; accepted in ISPRS Open Journal of Photogrammetry and Remote Sensing,
+> special issue "Advanced Uncrewed Vehicles solutions: at the crossroad of Remote Sensing, Computer Vision and Robotics"). https://doi.org/10.31223/X5948M
 
 ## Acknowledgements
 
