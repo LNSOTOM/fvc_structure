@@ -182,6 +182,15 @@ If you use this code, please cite the paper that describes it:
 
 GitHub's **Cite this repository** button gives the same reference (see [CITATION.cff](CITATION.cff)).
 
+## Acknowledgements
+
+We gratefully acknowledge Prof. Megan Lewis for her valuable guidance in helping
+us understand semi-arid ecosystems through an integrated ecological and remote
+sensing perspective, and for reference labelling. We thank TERN's Ecosystem
+Surveillance and Landscapes teams, Ben Sparrow, Poornima Sivanandam and Juan
+Carlos Montes-Herrera for drone operations and data processing, and the
+Australian Landscape Trust for site access.
+
 ## Licence
 
 The original code in this repository is released under the [MIT License](LICENSE).
