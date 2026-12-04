@@ -90,6 +90,20 @@ If you use `fvc3d`, please cite the paper:
 > benchmarking of 3D vegetation models in rangeland ecosystems. EarthArXiv
 > (preprint; accepted in ISPRS Open Journal of Photogrammetry and Remote Sensing). https://doi.org/10.31223/X5948M
 
+## Acknowledgements
+
+We gratefully acknowledge Prof. Megan Lewis for her valuable guidance in helping
+us understand semi-arid ecosystems through an integrated ecological and remote
+sensing perspective, and for reference labelling. We thank TERN's Ecosystem
+Surveillance and Landscapes teams, Ben Sparrow, Poornima Sivanandam and Juan
+Carlos Montes-Herrera for drone operations and data processing, and the
+Australian Landscape Trust for site access.
+
+We also acknowledge the developers of [ForestFormer3D](https://bxiang233.github.io/FF3D/)
+(Xiang et al., 2025) and [SegmentAnyTree](https://github.com/SmartForest-no/SegmentAnyTree)
+([Wielgosz et al., 2024](https://doi.org/10.1016/j.rse.2024.114367)) for the models
+used in the experiments.
+
 ## Licence
 
 MIT.
