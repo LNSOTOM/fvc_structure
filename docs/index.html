@@ -530,9 +530,9 @@
         </div>
         <p><code>fvc3d.transfer_labels()</code> runs Phase 4. It checks alignment between a growth-form GeoTIFF and a co-registered LAS/LAZ, returns per-point labels and diagnostics, and can write class codes, heights and crown IDs to LAS/LAZ. See the <a href="#python-api">quick start</a> and <a href="#api-reference">API reference</a>.</p>
         <h3 id="overview-citation">Citation</h3>
-        <blockquote class="citation">Sotomayor, L.N., Lucieer, A., Turner, D., Barthelemy, J., Kattenborn, T. (2026). <em>From 2D labels to 3D structure: Scalable label transfer and benchmarking of 3D vegetation models in rangeland ecosystems.</em> EarthArXiv (preprint). <a href="https://doi.org/10.31223/X5948M" target="_blank" rel="noopener">https://doi.org/10.31223/X5948M</a></blockquote>
+        <blockquote class="citation">Sotomayor, L.N., Lucieer, A., Turner, D., Barthelemy, J., Kattenborn, T. (2026). <em>From 2D labels to 3D structure: Scalable label transfer and benchmarking of 3D vegetation models in rangeland ecosystems.</em> EarthArXiv (preprint; accepted in <em>ISPRS Open Journal of Photogrammetry and Remote Sensing</em>). <a href="https://doi.org/10.31223/X5948M" target="_blank" rel="noopener">https://doi.org/10.31223/X5948M</a></blockquote>
         <p>Accepted in the <em>ISPRS Open Journal of Photogrammetry and Remote Sensing</em>, special issue: “Advanced Uncrewed Vehicles solutions: at the crossroad of Remote Sensing, Computer Vision and Robotics”.</p>
-        <h3 id="overview-contributions-of-the-preprint">Contributions of the preprint</h3>
+        <h3 id="overview-contributions-of-the-preprint">Contributions of the paper</h3>
         <div class="facts cards">
           <div class="panel"><strong>2D-to-3D label transfer</strong><p>Generate training labels for LiDAR points without manual point-by-point annotation.</p><a href="#phase-4">Explore label transfer</a></div>
           <div class="panel"><strong>Cross-domain model evaluation</strong><p>Compare zero-shot transfer, fine-tuning and training from scratch with ForestFormer3D, and zero-shot instance segmentation with SegmentAnyTree.</p><a href="#experiments">Explore experiments</a></div>
@@ -554,7 +554,7 @@
           <li><strong>Reproduce a model benchmark.</strong> Start with the <a href="#experiments">experiment guide</a> and use the released tiles, split lists and checkpoints.</li>
         </ul>
         <p>The Calperum release starts at tile level. Phases 1–2 require full-site inputs, so use your own data for those phases.</p>
-        <p>Use the table below to find the environment for your chosen phase. The commands follow the current repository layout. See <a href="#versions">Versions</a> for the preprint’s code snapshot.</p>
+        <p>Use the table below to find the environment for your chosen phase. The commands follow the current repository layout. See <a href="#versions">Versions</a> for the paper’s code snapshot.</p>
         <div class="analysis-table-wrap">
           <table class="analysis-table">
             <caption>Environment for each phase</caption>
@@ -782,7 +782,7 @@ python phase_2_lidar_coregistration/gefolki/python_myscripts/align_lidar_with_fl
             </ul>
           </div>
         </div>
-        <p>Follow the quick setup to prepare the dataset first. The experiment runbook provides the split generation, preprocessing, training and evaluation commands; its paths, GPU IDs and checkpoints are examples to replace. The preprint reports final-epoch models as the primary comparison, while the runbook also illustrates other checkpoint selections: record the checkpoint actually evaluated.</p>
+        <p>Follow the quick setup to prepare the dataset first. The experiment runbook provides the split generation, preprocessing, training and evaluation commands; its paths, GPU IDs and checkpoints are examples to replace. The paper reports final-epoch models as the primary comparison, while the runbook also illustrates other checkpoint selections: record the checkpoint actually evaluated.</p>
         <div class="note"><strong>Class mapping is a prerequisite.</strong> The strict HSM profile rejects forb and some existing evaluation configs map shrub differently from the paper. Inspect the <a href="#class-conventions">class handoff</a>, exported masks and active config before running experiments; do not assume that a completed export reproduces the paper.</div>
 
         <h3 id="checkpoint-deliverables">ForestFormer3D checkpoints</h3>
@@ -885,7 +885,7 @@ python phase_2_lidar_coregistration/gefolki/python_myscripts/align_lidar_with_fl
       <section id="experiments" class="phase">
         <div class="phase-label">Experiments</div>
         <h2>Experimental design</h2>
-        <p>The preprint tests how well forest-trained models transfer to Calperum rangelands and whether labelled rangeland tiles improve performance. The primary rangeland experiments use L1 LiDAR. Supplementary comparisons use L2.</p>
+        <p>The paper tests how well forest-trained models transfer to Calperum rangelands and whether labelled rangeland tiles improve performance. The primary rangeland experiments use L1 LiDAR. Supplementary comparisons use L2.</p>
         <h3 id="experiments-paper-split-and-evaluation">Data splits and evaluation</h3>
         <ul>
           <li><strong>Experiment 1.</strong> Evaluate on the held-out FOR-instanceV2 forest split and all 15 tiles at each rangeland site.</li>
@@ -1619,7 +1619,7 @@ print(report.summary())</code></pre></div>
         <div class="phase-label">How to cite</div>
         <h2>How to cite</h2>
         <p>If you use this workflow or <code>fvc3d</code> in your work, please cite the paper:</p>
-        <blockquote class="citation">Sotomayor, L.N., Lucieer, A., Turner, D., Barthelemy, J., Kattenborn, T. (2026). <em>From 2D labels to 3D structure: Scalable label transfer and benchmarking of 3D vegetation models in rangeland ecosystems.</em> EarthArXiv (preprint). <a href="https://doi.org/10.31223/X5948M" target="_blank" rel="noopener">doi.org/10.31223/X5948M</a></blockquote>
+        <blockquote class="citation">Sotomayor, L.N., Lucieer, A., Turner, D., Barthelemy, J., Kattenborn, T. (2026). <em>From 2D labels to 3D structure: Scalable label transfer and benchmarking of 3D vegetation models in rangeland ecosystems.</em> EarthArXiv (preprint; accepted in <em>ISPRS Open Journal of Photogrammetry and Remote Sensing</em>). <a href="https://doi.org/10.31223/X5948M" target="_blank" rel="noopener">doi.org/10.31223/X5948M</a></blockquote>
         <p>If you use the data, also cite the records you use:</p>
         <ul>
           <li>Sotomayor, L.N., Lucieer, A., Turner, D., Barthélemy, J., Kattenborn, T. (2026). Calperum rangeland 3D dataset and pre-trained ForestFormer3D models. Zenodo. <a href="https://doi.org/10.5281/zenodo.24431573" target="_blank" rel="noopener">doi:10.5281/zenodo.24431573</a>.</li>

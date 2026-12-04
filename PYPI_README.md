@@ -77,7 +77,7 @@ fvc3d.plot.crowns(result)                                # one colour per treeID
 
 - Guide: https://lnsotom.github.io/fvc_structure/
 - Source and research workflow: https://github.com/LNSOTOM/fvc_structure
-- Paper (preprint): https://doi.org/10.31223/X5948M
+- Paper (preprint, accepted in ISPRS Open Journal of Photogrammetry and Remote Sensing): https://doi.org/10.31223/X5948M
 - Data and models: https://doi.org/10.5281/zenodo.24431573 ·
   UAS imagery and labels: https://doi.org/10.5281/zenodo.15036860
 
@@ -88,7 +88,7 @@ If you use `fvc3d`, please cite the paper:
 > Sotomayor, L.N., Lucieer, A., Turner, D., Barthelemy, J., Kattenborn, T.
 > (2026). From 2D labels to 3D structure: Scalable label transfer and
 > benchmarking of 3D vegetation models in rangeland ecosystems. EarthArXiv
-> (preprint). https://doi.org/10.31223/X5948M
+> (preprint; accepted in ISPRS Open Journal of Photogrammetry and Remote Sensing). https://doi.org/10.31223/X5948M
 
 ## Licence
 
