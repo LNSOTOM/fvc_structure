@@ -749,10 +749,10 @@ python phase_2_lidar_coregistration/gefolki/python_myscripts/align_lidar_with_fl
         <h3 id="forestformer">ForestFormer3D | Semantic and instance segmentation</h3>
         <div class="metadata">
           <h3 id="models-model-metadata">Model metadata</h3>
-          <dl><dt>Input</dt><dd>Phase 5 labelled PLY tiles, offsets and scene split lists; prepared ForAINetV2 dataset files and a compatible config/checkpoint are needed by the model.</dd>
-            <dt>Features</dt><dd>The paper uses XYZ only; PLY <code>semantic_seg</code> and <code>treeID</code> provide supervision/evaluation, not additional input features. <code>intensity</code> and <code>z_norm</code> are saved in PLY but not used as features in the paper's setup.</dd>
-            <dt>Paper settings</dt><dd>0.20 m voxel resolution and 16 m cylindrical regions; confirm settings in the selected config.</dd>
-            <dt>Output</dt><dd>Semantic and instance predictions, evaluation metrics and, for training, checkpoints and logs. Output paths and fields depend on the selected code/config.</dd></dl>
+          <dl><dt>Input</dt><dd>Phase 5 PLY tiles, offsets and split lists.</dd>
+            <dt>Features</dt><dd>XYZ only. <code>semantic_seg</code> and <code>treeID</code> are the training and evaluation labels; <code>intensity</code> and <code>z_norm</code> are not used.</dd>
+            <dt>Paper settings</dt><dd>0.20 m voxels, 16 m cylindrical regions (check your config).</dd>
+            <dt>Output</dt><dd>Semantic and instance predictions and metrics; checkpoints and logs when training.</dd></dl>
         </div>
         <div class="phase-overview">
           <div class="panel">
@@ -760,25 +760,24 @@ python phase_2_lidar_coregistration/gefolki/python_myscripts/align_lidar_with_fl
             <ol class="step-gallery">
               <li><strong>Check Phase 5 tiles and define the splits.</strong>
                 <svg viewBox="0 0 360 110" role="img" aria-label="Check PLY files and assign training, validation and test scenes"><use href="#visual-file" x="48" y="5" width="60" height="60"/><text x="78" y="92">PLY + offsets</text><text class="diagram-arrow" x="180" y="49">→</text><use href="#visual-check" x="252" y="5" width="60" height="60"/><text x="282" y="92">Labels + splits</text></svg>
-                <dl class="step-metadata"><dt>Input</dt><dd>PLY XYZ, <code>semantic_seg</code>, <code>treeID</code>; original LAS, CRS and Phase 5 offset.</dd><dt>Checks</dt><dd>Class conversion, instance IDs, tile provenance and no train/test overlap.</dd><dt>Output</dt><dd>Versioned PLY tiles and scene lists.</dd></dl>
+                <dl class="step-metadata"><dt>Checks</dt><dd>Class conversion, instance IDs and no train/test overlap.</dd></dl>
               </li>
               <li><strong>Export the model dataset.</strong>
                 <a href="./figures/phase5-model-arrays.png"><img src="./figures/phase5-model-arrays.png" alt="Historical model-array inspection showing semantic labels, tree instances, bounding boxes and global coordinates." loading="lazy"></a>
                 <small>DD0001 tile 106 dataset inspection, not a model prediction.</small>
-                <dl class="step-metadata"><dt>Input</dt><dd>Prepared PLY files and scene lists.</dd><dt>Output</dt><dd>Per-scene XYZ, semantic/instance labels, bounding boxes and offsets as NPY files; dataset preparation also creates point/mask files and split PKLs.</dd><dt>Checks</dt><dd>Point counts, labels and both coordinate offsets.</dd></dl>
+                <dl class="step-metadata"><dt>Checks</dt><dd>Point counts, labels and both coordinate offsets.</dd></dl>
               </li>
               <li><strong>Evaluate a checkpoint or train a model.</strong>
                 <svg viewBox="0 0 360 110" role="img" aria-label="Prepared dataset and selected checkpoint produce semantic and instance predictions"><use href="#visual-stack" x="38" y="5" width="55" height="55"/><text x="65" y="92">Dataset</text><use href="#visual-file" x="152" y="5" width="55" height="55"/><text x="180" y="92">Checkpoint</text><use href="#visual-points" x="267" y="5" width="55" height="55"/><text x="294" y="92">Predictions</text></svg>
-                <dl class="step-metadata"><dt>Input</dt><dd>Model dataset, experiment config and appropriate checkpoint; scratch training uses random initialization.</dd><dt>Output</dt><dd>Training logs/checkpoints or test predictions and metrics.</dd><dt>Checks</dt><dd>Dataset, checkpoint, label and instance policies must match the experiment.</dd></dl>
+                <dl class="step-metadata"><dt>Checks</dt><dd>Dataset, checkpoint and class mapping match the experiment.</dd></dl>
               </li>
             </ol>
           </div>
           <div class="panel">
             <h4 id="models-files-and-setup">Files and setup</h4>
             <ul>
-              <li><code>Phase 5 PLY + _offset.npy</code> → <code>forainetv2_instance_data/*_vert.npy</code>, <code>*_sem_label.npy</code>, <code>*_ins_label.npy</code>, <code>*_offsets.npy</code> and bounding boxes.</li>
-              <li>Dataset creation also writes point/semantic/instance files and <code>forainetv2_oneformer3d_infos_*.pkl</code>.</li>
-              <li>The current full-scene test path writes prediction PLY files with <code>semantic_pred</code>, <code>instance_pred</code>, <code>score</code> and, when provided, ground-truth fields. Verify the selected model implementation and output directory.</li>
+              <li>Dataset: <code>forainetv2_instance_data/*_vert.npy</code>, <code>*_sem_label.npy</code>, <code>*_ins_label.npy</code>, <code>*_offsets.npy</code>, bounding boxes and <code>forainetv2_oneformer3d_infos_*.pkl</code>.</li>
+              <li>Predictions: PLY files with <code>semantic_pred</code>, <code>instance_pred</code> and <code>score</code>.</li>
               <li><a href="https://github.com/LNSOTOM/fvc_structure/blob/main/ForestFormer3D/README_quick_setup.md" target="_blank" rel="noopener">Docker and dataset quick setup</a> · <a href="https://github.com/LNSOTOM/fvc_structure/blob/main/ForestFormer3D/README_ForAINetV2_experiments.md" target="_blank" rel="noopener">Experiment runbook</a></li>
             </ul>
           </div>
@@ -802,9 +801,9 @@ python phase_2_lidar_coregistration/gefolki/python_myscripts/align_lidar_with_fl
         <h3 id="segmentanytree">SegmentAnyTree | Instance segmentation</h3>
         <div class="metadata">
           <h3 id="models-model-metadata-2">Model metadata</h3>
-          <dl><dt>Input</dt><dd>The repository's multi-GPU inference workflow accepts a directory of PLY tiles; use Phase 5 labelled tiles for the described evaluation and retain their offsets and original LAS/CRS.</dd>
-            <dt>Features</dt><dd>The paper's comparison uses XYZ as model input; labels and <code>treeID</code> are reference data for evaluation. This model is reported as an instance-level reference in the paper.</dd>
-            <dt>Output</dt><dd>The multi-GPU runbook describes merged LAS/LAZ results and per-GPU logs. Present output fields can include <code>PredInstance</code>, <code>PredSemantic</code>, <code>treeID</code> and reference labels; inspect the actual file.</dd></dl>
+          <dl><dt>Input</dt><dd>A folder of Phase 5 PLY tiles.</dd>
+            <dt>Features</dt><dd>XYZ only; <code>treeID</code> is the reference for evaluation. The paper reports instance results only.</dd>
+            <dt>Output</dt><dd>Merged LAS/LAZ with <code>PredInstance</code> and <code>PredSemantic</code>, plus per-GPU logs.</dd></dl>
         </div>
         <div class="phase-overview">
           <div class="panel">
@@ -812,24 +811,24 @@ python phase_2_lidar_coregistration/gefolki/python_myscripts/align_lidar_with_fl
             <ol class="step-gallery">
               <li><strong>Prepare input tiles and reference IDs.</strong>
                 <svg viewBox="0 0 360 110" role="img" aria-label="Prepare PLY coordinates and ground-truth tree IDs for instance evaluation"><use href="#visual-file" x="48" y="5" width="60" height="60"/><text x="78" y="92">PLY tiles</text><text class="diagram-arrow" x="180" y="49">→</text><use href="#visual-check" x="252" y="5" width="60" height="60"/><text x="282" y="92">Check IDs</text></svg>
-                <dl class="step-metadata"><dt>Input</dt><dd>Phase 5 PLY and offset, plus Phase 4 LAS/CRS.</dd><dt>Checks</dt><dd>Point coordinates, label encoding and valid reference instances.</dd><dt>Output</dt><dd>Input directory and separate output location.</dd></dl>
+                <dl class="step-metadata"><dt>Checks</dt><dd>Coordinates, label encoding and valid reference instances; use a new output folder.</dd></dl>
               </li>
               <li><strong>Run zero-shot inference and merge outputs.</strong>
                 <svg viewBox="0 0 360 110" role="img" aria-label="A pretrained model groups points into predicted instances and writes merged results"><use href="#visual-points" x="48" y="5" width="60" height="60"/><text x="78" y="92">Input points</text><text class="diagram-arrow" x="180" y="49">→</text><use href="#visual-stack" x="252" y="5" width="60" height="60"/><text x="282" y="92">Instances</text></svg>
-                <dl class="step-metadata"><dt>Input</dt><dd>PLY tiles, model environment and pretrained weights.</dd><dt>Output</dt><dd>Per-GPU logs and merged LAS/LAZ for the documented multi-GPU workflow.</dd><dt>Checks</dt><dd>Inspect predicted instance field, point counts and coordinate frame.</dd></dl>
+                <dl class="step-metadata"><dt>Checks</dt><dd>Predicted instance field, point counts and coordinate frame.</dd></dl>
               </li>
               <li><strong>Compare instances with reference crowns.</strong>
                 <a href="./figures/segmentanytree-medium-l1-f1-coverage.png"><img src="./figures/segmentanytree-medium-l1-f1-coverage.png" alt="Historical SegmentAnyTree medium-L1 per-file instance F1 versus coverage scatter plot." loading="lazy"></a>
                 <small>Medium-L1 offline metrics from the <a href="https://github.com/LNSOTOM/fvc_structure/tree/main/SegmentAnyTree/metrics/outputs" target="_blank" rel="noopener">saved outputs</a>, not a result generated by this page.</small>
-                <dl class="step-metadata"><dt>Input</dt><dd>Merged point results with reference and predicted instance IDs.</dd><dt>Metrics</dt><dd>Precision, recall, F1 and coverage; the paper uses point-wise instance IoU ≥ 0.5 for matching.</dd><dt>Output</dt><dd>Per-file and per-region metrics CSVs and optional plots.</dd></dl>
+                <dl class="step-metadata"><dt>Metrics</dt><dd>Precision, recall, F1 and coverage, matched at point-wise IoU ≥ 0.5; written as CSVs per file and region.</dd></dl>
               </li>
             </ol>
           </div>
           <div class="panel">
             <h4 id="models-files-and-setup-2">Files and setup</h4>
             <ul>
-              <li><code>Phase 5 PLY</code> → inference and merge → <code>final_results/RUN_ID/results/*.laz</code> in the multi-GPU workflow.</li>
-              <li>Result attributes depend on the available inputs and merge; <code>PredInstance=0</code> denotes an unassigned point in the merge output. Semantic fields are not the paper's reported SegmentAnyTree performance measure.</li>
+              <li>Results: <code>final_results/RUN_ID/results/*.laz</code>.</li>
+              <li><code>PredInstance=0</code> marks a point with no tree.</li>
               <li><a href="https://github.com/LNSOTOM/fvc_structure/blob/main/SegmentAnyTree/README_ForAINetV2_multi_gpu_inference.md" target="_blank" rel="noopener">Multi-GPU inference and metrics runbook</a> · <a href="https://github.com/LNSOTOM/fvc_structure/blob/main/SegmentAnyTree/README.md" target="_blank" rel="noopener">Model setup</a></li>
             </ul>
           </div>
