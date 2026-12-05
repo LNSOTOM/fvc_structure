@@ -531,7 +531,6 @@
         <p><code>fvc3d.transfer_labels()</code> runs Phase 4. It checks alignment between a growth-form GeoTIFF and a co-registered LAS/LAZ, returns per-point labels and diagnostics, and can write class codes, heights and crown IDs to LAS/LAZ. See the <a href="#python-api">quick start</a> and <a href="#api-reference">API reference</a>.</p>
         <h3 id="overview-citation">Citation</h3>
         <blockquote class="citation">Sotomayor, L.N., Lucieer, A., Turner, D., Barthelemy, J., Kattenborn, T. (2026). <em>From 2D labels to 3D structure: Scalable label transfer and benchmarking of 3D vegetation models in rangeland ecosystems.</em> EarthArXiv (preprint; accepted in <em>ISPRS Open Journal of Photogrammetry and Remote Sensing</em>, special issue “Advanced Uncrewed Vehicles solutions: at the crossroad of Remote Sensing, Computer Vision and Robotics”). <a href="https://doi.org/10.31223/X5948M" target="_blank" rel="noopener">https://doi.org/10.31223/X5948M</a></blockquote>
-        <p>Accepted in the <em>ISPRS Open Journal of Photogrammetry and Remote Sensing</em>, special issue: “Advanced Uncrewed Vehicles solutions: at the crossroad of Remote Sensing, Computer Vision and Robotics”.</p>
         <h3 id="overview-contributions-of-the-preprint">Contributions of the paper</h3>
         <div class="facts cards">
           <div class="panel"><strong>2D-to-3D label transfer</strong><p>Generate training labels for LiDAR points without manual point-by-point annotation.</p><a href="#phase-4">Explore label transfer</a></div>
@@ -562,8 +561,7 @@
           <li><strong>Try label transfer on study data.</strong> Start with <a href="#api-try">Calperum tile 109</a>, which includes a label raster and an aligned LiDAR tile.</li>
           <li><strong>Reproduce a model benchmark.</strong> Start with the <a href="#experiments">experiment guide</a> and use the released tiles, split lists and checkpoints.</li>
         </ul>
-        <p>The Calperum release starts at tile level. Phases 1–2 require full-site inputs, so use your own data for those phases.</p>
-        <p>Use the table below to find the environment for your chosen phase. The commands follow the current repository layout. See <a href="#versions">Versions</a> for the paper’s code snapshot.</p>
+        <p>The Calperum release starts at tile level, so Phases 1–2 need your own full-site data. For the exact code used in the paper, see <a href="#versions">Versions</a>.</p>
         <div class="analysis-table-wrap">
           <table class="analysis-table">
             <caption>Environment for each phase</caption>
@@ -578,27 +576,27 @@
             </tbody>
           </table>
         </div>
-        <p>Run these commands in Linux/WSL or Windows PowerShell, using the same environment for setup and processing.</p>
-        <p class="muted">Copy buttons appear when your browser permits clipboard access; otherwise select the command text manually.</p>
+        <p>Run the commands below in Linux/WSL or Windows PowerShell.</p>
         <h3 id="setup-check-the-prerequisites">1. Prerequisites</h3>
-        <p>Install <a href="https://git-scm.com/install/" target="_blank" rel="noopener">Git</a> and <a href="https://mamba.readthedocs.io/en/latest/installation/micromamba-installation.html" target="_blank" rel="noopener">micromamba</a> if needed (micromamba is a standalone tool; Miniconda or Anaconda is not needed), then check that both are available:</p>
-        <div class="command" data-label="Git version"><pre><code>git --version</code></pre></div>
-        <div class="command" data-label="micromamba version"><pre><code>micromamba --version</code></pre></div>
+        <p>Install <a href="https://git-scm.com/install/" target="_blank" rel="noopener">Git</a> and <a href="https://mamba.readthedocs.io/en/latest/installation/micromamba-installation.html" target="_blank" rel="noopener">micromamba</a> (no Miniconda or Anaconda needed), then check both:</p>
+        <div class="command" data-label="Check prerequisites"><pre><code>git --version
+micromamba --version</code></pre></div>
         <h3 id="setup-get-the-repository">2. Get the repository</h3>
-        <p>Clone it once in the directory where you want to keep the project:</p>
-        <div class="command" data-label="Clone repository"><pre><code>git clone https://github.com/LNSOTOM/fvc_structure.git</code></pre></div>
-        <p>Enter the repository:</p>
-        <div class="command" data-label="Enter repository"><pre><code>cd fvc_structure</code></pre></div>
+        <div class="command" data-label="Clone repository"><pre><code>git clone https://github.com/LNSOTOM/fvc_structure.git
+cd fvc_structure</code></pre></div>
         <h3 id="setup-create-the-shared-environment">3. Create the shared environment</h3>
-        <p>From the repository root, create the Phases 1–5 environment from the checked-in lock file, which pins every package to the tested version (Linux, Python 3.10), and activate it:</p>
-        <div class="command" data-label="Create environment"><pre><code>micromamba create -f envs/environment.linux-64.lock -n fvc_structure</code></pre></div>
-        <div class="command" data-label="Activate environment"><pre><code>micromamba activate fvc_structure</code></pre></div>
-        <p>Check that Python starts and the processing libraries import:</p>
-        <div class="command" data-label="Check Python version"><pre><code>python --version</code></pre></div>
-        <div class="command" data-label="Check processing libraries"><pre><code>python -c "from osgeo import gdal; import numpy, rasterio, geopandas, scipy, skimage, laspy, pdal, xarray, rioxarray, yaml; print('Dependencies OK')"</code></pre></div>
-        <p>Expect <code>Python 3.10</code> and <code>Dependencies OK</code>. On macOS or Windows, create it with <code>micromamba create -f envs/environment.yml</code> instead, which resolves the same packages afresh. To use the <code>fvc3d</code> package, or as an alternative for Phases 1–2, <a href="https://docs.astral.sh/uv/getting-started/installation/" target="_blank" rel="noopener">uv</a> installs it from <code>uv.lock</code> with <code>uv sync --locked</code>; prefix the Phase 1–2 commands with <code>uv run</code> in that case.</p>
-        <p id="setup-check-pdal-for-phase-1">Phases 1 and 4 also run the external <code>pdal</code> executable, which the environment includes. Check that it is on the terminal's PATH:</p>
-        <div class="command" data-label="Check PDAL"><pre><code>pdal --version</code></pre></div>
+        <p>From the repository root, create the environment for Phases 1–5 from the lock file (Linux, Python 3.10) and activate it:</p>
+        <div class="command" data-label="Create and activate environment"><pre><code>micromamba create -f envs/environment.linux-64.lock -n fvc_structure
+micromamba activate fvc_structure</code></pre></div>
+        <p id="setup-check-pdal-for-phase-1">Check Python, the processing libraries and PDAL (used in Phases 1 and 4):</p>
+        <div class="command" data-label="Check environment"><pre><code>python --version
+python -c "from osgeo import gdal; import numpy, rasterio, geopandas, scipy, skimage, laspy, pdal, xarray, rioxarray, yaml; print('Dependencies OK')"
+pdal --version</code></pre></div>
+        <p>Expect <code>Python 3.10</code>, <code>Dependencies OK</code> and a PDAL version.</p>
+        <ul>
+          <li><strong>macOS or Windows:</strong> use <code>micromamba create -f envs/environment.yml -n fvc_structure</code> instead.</li>
+          <li><strong>uv instead of micromamba:</strong> <code>uv sync --locked</code> installs <code>fvc3d</code> and covers Phases 1–2; prefix those commands with <code>uv run</code>.</li>
+        </ul>
         <div class="note"><strong>Paths are machine-specific.</strong> The example configs contain placeholders or site-specific paths. Copy and edit them for your own data; on Windows and WSL use paths appropriate to the environment running Python.</div>
         <p><a class="button" href="#phase-1">Continue to Phase 1</a></p>
       </section>
@@ -607,15 +605,13 @@
         <div class="phase-label">Phase 1 | DSM generation</div>
         <h2>Build a digital surface model</h2>
         <p>Use PDAL to turn a georeferenced LAS/LAZ into a GeoTIFF of maximum LiDAR elevation. Use your own point cloud here, or start with the <a href="#phase-3">published study tiles in Phase 3</a>.</p>
+        <p class="muted">Environment: the shared <a href="#setup-create-the-shared-environment"><code>fvc_structure</code> environment</a>. Details: <a href="https://github.com/LNSOTOM/fvc_structure/blob/main/phase_1_image_processing/REPRODUCIBILITY.md" target="_blank" rel="noopener">Phase 1 guide</a>.</p>
 
-        <h3 id="phase-1-set-up">1. Set up the environment</h3>
-        <p>Activate the <a href="#setup-create-the-shared-environment">shared environment</a>, which includes the <a href="#setup-check-pdal-for-phase-1">PDAL executable</a>.</p>
-
-        <h3 id="phase-1-configure-a-job">2. Configure a job</h3>
-        <p>From the repository root, copy the template and set the input, output and grid resolution. The example uses 0.03 m.</p>
+        <h3 id="phase-1-configure-a-job">1. Configure a job</h3>
+        <p>Copy the template and set the input, output and grid resolution (the example uses 0.03 m).</p>
         <div class="command" data-label="Phase 1 config"><pre><code>cp phase_1_image_processing/configs/dsm_job.example.yml phase_1_image_processing/configs/dsm_job.local.yml</code></pre></div>
 
-        <h3 id="phase-1-estimate-and-run">3. Generate the DSM</h3>
+        <h3 id="phase-1-estimate-and-run">2. Generate the DSM</h3>
         <p>Estimate the grid first, then generate the raster.</p>
         <div class="command" data-label="Estimate DSM"><pre><code>python phase_1_image_processing/dsm_lidar.py --config phase_1_image_processing/configs/dsm_job.local.yml --estimate-only</code></pre></div>
         <div class="command" data-label="Generate DSM"><pre><code>python phase_1_image_processing/dsm_lidar.py --config phase_1_image_processing/configs/dsm_job.local.yml</code></pre></div>
@@ -631,15 +627,13 @@
         <div class="phase-label">Phase 2 | Co-registration</div>
         <h2>Align LiDAR to the imagery DSM</h2>
         <p>Use the Phase 1 LiDAR DSM, its source LAS/LAZ and an overlapping imagery DSM in the same CRS. GeFolki estimates the horizontal shift and applies it to the point cloud.</p>
+        <p class="muted">Environment: the shared <a href="#setup-create-the-shared-environment"><code>fvc_structure</code> environment</a>. Details: <a href="https://github.com/LNSOTOM/fvc_structure/blob/main/phase_2_lidar_coregistration/REPRODUCIBILITY.md" target="_blank" rel="noopener">Phase 2 guide</a>.</p>
 
-        <h3 id="phase-2-set-up">1. Set up the environment</h3>
-        <p>Activate the <a href="#setup-create-the-shared-environment">shared environment</a>. For study data that is already aligned, use the <a href="#api-try">Calperum tile 109 example</a>.</p>
-
-        <h3 id="phase-2-configure-one-site-and-pass">2. Configure one site and pass</h3>
+        <h3 id="phase-2-configure-one-site-and-pass">1. Configure one site and pass</h3>
         <div class="command" data-label="Phase 2 config"><pre><code>cp phase_2_lidar_coregistration/configs/coregistration_job.example.yml phase_2_lidar_coregistration/configs/coregistration_job.local.yml</code></pre></div>
         <p>Edit the paths in <code>preprocess</code>, <code>flow</code> and <code>align</code> so each stage reads the previous stage’s output. For L1, set <code>flow.radius</code> to <code>[16, 8, 4]</code> and <code>flow.levels</code> to <code>6</code>.</p>
 
-        <h3 id="phase-2-run-the-steps">3. Run co-registration</h3>
+        <h3 id="phase-2-run-the-steps">2. Run co-registration</h3>
         <p>Run the L1 commands in order and check each output before continuing.</p>
         <div class="command" data-label="Run Phase 2 (L1)"><pre><code>python phase_2_lidar_coregistration/gefolki/python_myscripts/gefolki_preprocess.py
 python phase_2_lidar_coregistration/gefolki/python_myscripts/gefolki_flow_l1.py
@@ -657,13 +651,11 @@ python phase_2_lidar_coregistration/gefolki/python_myscripts/align_lidar_with_fl
         <h2>Prepare imagery tiles and structure labels</h2>
         <p>Use a multispectral orthomosaic, an annotated grid, FVC shapefiles and matching 1 cm reference tiles to create five-band imagery tiles and growth-form masks at 1 cm and 5 cm.</p>
         <p>For the study inputs, see the <a href="https://doi.org/10.5281/zenodo.15036860">Calperum imagery</a> and the <a href="https://doi.org/10.5281/zenodo.24431573">published polygons and masks</a> in folders <code>1_structure_annotations_shp</code> and <code>2_structure_label_raster</code>.</p>
-
-        <h3 id="phase-3-set-up-phase-3">1. Set up Phase 3</h3>
-        <p>Use the <a href="#setup-create-the-shared-environment">shared environment</a> from setup, with GDAL, GeoPandas, Rasterio and PDAL, created with micromamba from <code>envs/environment.linux-64.lock</code>. Follow the <a href="https://github.com/LNSOTOM/fvc_structure/blob/main/phase_3_2D_imagery_prep/REPRODUCIBILITY.md" target="_blank" rel="noopener">Phase 3 setup guide</a>, then activate it in your terminal.</p>
-        <h3 id="phase-3-configure-a-job">2. Configure a job</h3>
-        <p>From the repository root, copy the template and replace every path. Set the 1 cm reference directory and filename pattern to match your annotation tile IDs. Use new output directories.</p>
+        <p class="muted">Environment: the shared <a href="#setup-create-the-shared-environment"><code>fvc_structure</code> environment</a>. Details: <a href="https://github.com/LNSOTOM/fvc_structure/blob/main/phase_3_2D_imagery_prep/REPRODUCIBILITY.md" target="_blank" rel="noopener">Phase 3 guide</a>.</p>
+        <h3 id="phase-3-configure-a-job">1. Configure a job</h3>
+        <p>Copy the template and replace every path. Match the 1 cm reference directory and filename pattern to your annotation tile IDs, and use new output directories.</p>
         <div class="command" data-label="Phase 3 config"><pre><code>cp phase_3_2D_imagery_prep/configs/imagery_prep_job.example.yml phase_3_2D_imagery_prep/configs/imagery_prep_job.local.yml</code></pre></div>
-        <h3 id="phase-3-run-the-workflow">3. Run the workflow</h3>
+        <h3 id="phase-3-run-the-workflow">2. Run the workflow</h3>
         <p>Run all five stages together.</p>
         <div class="command" data-label="Run Phase 3 workflow"><pre><code>python phase_3_2D_imagery_prep/imagery_prep.py --config phase_3_2D_imagery_prep/configs/imagery_prep_job.local.yml --stage all</code></pre></div>
         <p>Check the 5 cm masks and predictor tiles for matching CRS, resolution, grid origin and extent. Review any excluded or unrecognized classes.</p>
@@ -678,17 +670,15 @@ python phase_2_lidar_coregistration/gefolki/python_myscripts/align_lidar_with_fl
       <section id="phase-4" class="phase">
         <div class="phase-label">Phase 4 | 3D LiDAR prep</div>
         <h2>Prepare structure-classified point clouds</h2>
-        <p>Transfer a Phase 3 growth-form mask onto its matching LiDAR tile. The historical workflow uses an ICP-registered LAS and a matching predictor raster. Keep all inputs in the same projected CRS in metres.</p>
-        <p>To run label transfer on the published, height-normalized tile, use the <a href="#api-try"><code>fvc3d</code> Calperum example</a>. To run the historical workflow, follow the steps below.</p>
-
-        <h3 id="phase-4-set-up-phase-4">1. Set up Phase 4</h3>
-        <p>Activate the shared <code>fvc_structure</code> environment (it includes PDAL); see the <a href="https://github.com/LNSOTOM/fvc_structure/blob/main/phase_4_3D_lidar_prep/REPRODUCIBILITY.md" target="_blank" rel="noopener">Phase 4 setup guide</a>.</p>
-        <h3 id="phase-4-configure-a-tile">2. Configure a tile</h3>
-        <p>From the repository root, copy the template and set the tile, mask, predictor and output paths.</p>
+        <p>Transfer a Phase 3 growth-form mask onto its matching ICP-registered LiDAR tile, using the matching predictor raster. Keep all inputs in the same projected CRS in metres.</p>
+        <p><strong>Shortcut:</strong> <code>fvc3d</code> runs this phase in one call; see the <a href="#api-try">Calperum example</a>. The steps below run the paper's original scripts.</p>
+        <p class="muted">Environment: the shared <a href="#setup-create-the-shared-environment"><code>fvc_structure</code> environment</a>. Details: <a href="https://github.com/LNSOTOM/fvc_structure/blob/main/phase_4_3D_lidar_prep/REPRODUCIBILITY.md" target="_blank" rel="noopener">Phase 4 guide</a>.</p>
+        <h3 id="phase-4-configure-a-tile">1. Configure a tile</h3>
+        <p>Copy the template and set the tile, mask, predictor and output paths.</p>
         <div class="command" data-label="Phase 4 config"><pre><code>cp phase_4_3D_lidar_prep/configs/lidar_prep_job.example.yml phase_4_3D_lidar_prep/configs/lidar_prep_job.local.yml</code></pre></div>
-        <h3 id="phase-4-run-the-workflow">3. Run the workflow</h3>
+        <h3 id="phase-4-run-the-workflow">2. Run the workflow</h3>
         <div class="command" data-label="Run Phase 4 workflow"><pre><code>python phase_4_3D_lidar_prep/lidar_prep.py --config phase_4_3D_lidar_prep/configs/lidar_prep_job.local.yml --stage all</code></pre></div>
-        <p>To inspect each stage before continuing, replace <code>all</code> with <code>mask</code>, <code>ground</code>, <code>normalize</code> and <code>fuse</code>, running once for each in order. Existing outputs are not overwritten.</p>
+        <p>To check each stage, replace <code>all</code> with <code>mask</code>, <code>ground</code>, <code>normalize</code> and <code>fuse</code>, in order. Existing outputs are not overwritten.</p>
 
         <h3 id="label-transfer-quality">Check the fused labels</h3>
         <p>Verify alignment, class counts, heights above ground and crown IDs. The <a href="#api-quality"><code>fvc3d</code> diagnostics</a> report voxel agreement, height plausibility and crown retention.</p>
@@ -722,15 +712,17 @@ python phase_2_lidar_coregistration/gefolki/python_myscripts/align_lidar_with_fl
         <div class="phase-label">Phase 5 | Model input prep</div>
         <h2>Prepare classified LiDAR for modelling</h2>
         <p>Convert a Phase 4 LAS tile with <code>Z_norm</code> and <code>treeID</code> into a local-coordinate PLY and an XYZ offset. For the study tiles, use <code>6_fused_3d_labels</code> from the <a href="https://doi.org/10.5281/zenodo.24431573" target="_blank" rel="noopener">Calperum archive on Zenodo</a>.</p>
+        <p class="muted">Environment: the shared <a href="#setup-create-the-shared-environment"><code>fvc_structure</code> environment</a>. Details: <a href="https://github.com/LNSOTOM/fvc_structure/blob/main/phase_5_3d_cnn_training/REPRODUCIBILITY.md" target="_blank" rel="noopener">Phase 5 guide</a>.</p>
 
-        <h3 id="phase-5-set-up-phase-5">1. Set up the environment</h3>
-        <p>Activate the shared <code>fvc_structure</code> environment; see the <a href="https://github.com/LNSOTOM/fvc_structure/blob/main/phase_5_3d_cnn_training/REPRODUCIBILITY.md" target="_blank" rel="noopener">Phase 5 reproducibility guide</a>.</p>
-
-        <h3 id="phase-5-configure-a-tile">2. Configure a tile</h3>
-        <p>From the repository root, copy the template and edit the paths. Use <code>historical_five_class</code> to reproduce the released PLY tiles. Use <code>three_class_hsm</code> for hummock, shrub and mallee tiles. It rejects forb and woody debris.</p>
+        <h3 id="phase-5-configure-a-tile">1. Configure a tile</h3>
+        <p>Copy the template and edit the paths. Choose the class profile:</p>
+        <ul>
+          <li><code>historical_five_class</code>: reproduces the released PLY tiles.</li>
+          <li><code>three_class_hsm</code>: hummock, shrub and mallee only; rejects forb and woody debris.</li>
+        </ul>
         <div class="command" data-label="Phase 5 config"><pre><code>cp phase_5_3d_cnn_training/configs/lidar_to_ply.example.yml phase_5_3d_cnn_training/configs/lidar_to_ply.local.yml</code></pre></div>
 
-        <h3 id="phase-5-prepare-the-ply">3. Export the PLY</h3>
+        <h3 id="phase-5-prepare-the-ply">2. Export the PLY</h3>
         <div class="command" data-label="Run Phase 5 preparation"><pre><code>python phase_5_3d_cnn_training/prepare_lidar.py --config phase_5_3d_cnn_training/configs/lidar_to_ply.local.yml</code></pre></div>
         <p>Keep the PLY, its offset and the source LAS with its CRS. You may need both the Phase 5 offset and a model-specific offset to restore global coordinates.</p>
 
@@ -752,7 +744,7 @@ python phase_2_lidar_coregistration/gefolki/python_myscripts/align_lidar_with_fl
           <div class="panel"><strong>SegmentAnyTree</strong><p>Run pretrained inference on the PLY tiles, then compare predicted tree instances with the reference crowns.</p><a href="#segmentanytree">SegmentAnyTree steps</a></div>
         </div>
         <div class="note"><strong>Keep these files together.</strong> Retain the Phase 4 LAS and its CRS, the Phase 5 PLY and offset, and the scene IDs, class mapping and split lists. Record any extra offset added by the model so you can restore global coordinates.</div>
-        <p>Model runbooks use Linux and NVIDIA GPU/Docker. Windows users can use the earlier workflow and, where supported, a separate WSL/Linux GPU environment; native Windows model execution is not established.</p>
+        <p>The models need Linux with an NVIDIA GPU and Docker (on Windows, use WSL with GPU support).</p>
 
         <h3 id="forestformer">ForestFormer3D | Semantic and instance segmentation</h3>
         <div class="metadata">
@@ -791,12 +783,12 @@ python phase_2_lidar_coregistration/gefolki/python_myscripts/align_lidar_with_fl
             </ul>
           </div>
         </div>
-        <p>Follow the quick setup to prepare the dataset first. The experiment runbook provides the split generation, preprocessing, training and evaluation commands; its paths, GPU IDs and checkpoints are examples to replace. The paper reports final-epoch models as the primary comparison, while the runbook also illustrates other checkpoint selections: record the checkpoint actually evaluated.</p>
-        <div class="note"><strong>Class mapping is a prerequisite.</strong> The strict HSM profile rejects forb and some existing evaluation configs map shrub differently from the paper. Inspect the <a href="#class-conventions">class handoff</a>, exported masks and active config before running experiments; do not assume that a completed export reproduces the paper.</div>
+        <p>Run the quick setup first, then use the experiment runbook for splits, preprocessing, training and evaluation. Replace its example paths, GPU IDs and checkpoints with yours. The paper compares final-epoch models; record which checkpoint you evaluate.</p>
+        <div class="note"><strong>Check the class mapping first.</strong> Some evaluation configs map shrub differently from the paper. Compare the <a href="#class-conventions">class mapping</a>, exported masks and active config before running experiments.</div>
 
         <h3 id="checkpoint-deliverables">ForestFormer3D checkpoints</h3>
         <p><strong>Forest-pretrained baseline:</strong> The ForestFormer3D authors provide the pretrained model in <a href="https://zenodo.org/records/16742708" target="_blank" rel="noopener">FOR-instanceV2 on Zenodo</a>. Download <code>clean_forestformer.zip</code> and follow the <a href="https://github.com/LNSOTOM/fvc_structure/blob/main/ForestFormer3D/readme.md" target="_blank" rel="noopener">ForestFormer3D setup instructions</a>. This is the forest baseline, not a rangeland fine-tuned model.</p>
-        <p><strong>Rangeland experiment checkpoints:</strong> The following final-epoch files exist in the saved experiment outputs. Paths are relative to the experiment <code>work_dirs</code>. They are not tracked in this repository; download them, with their configs, training logs and test predictions, from the <a href="https://doi.org/10.5281/zenodo.24431573" target="_blank" rel="noopener">Zenodo record</a> (<code>model_exp*.zip</code>).</p>
+        <p><strong>Rangeland experiment checkpoints:</strong> download them with their configs, logs and test predictions from the <a href="https://doi.org/10.5281/zenodo.24431573" target="_blank" rel="noopener">Zenodo record</a> (<code>model_exp*.zip</code>). Paths below are relative to <code>work_dirs</code>.</p>
         <ul>
           <li>Experiment 2A, joint fine-tuning: <code>exp2A_epoch3000_train/epoch_3000_fix.pth</code>.</li>
           <li>Experiment 2B, stage 1, medium: <code>exp2B_stage1_medium_train/epoch_3000_fix.pth</code>.</li>
@@ -805,7 +797,7 @@ python phase_2_lidar_coregistration/gefolki/python_myscripts/align_lidar_with_fl
           <li>Experiment 3B, medium training from scratch: <code>exp3B_scratch_medium_train/epoch_3000.pth</code>.</li>
           <li>Experiment 3C, low training from scratch: <code>exp3C_scratch_low_train/epoch_3000_fix.pth</code>.</li>
         </ul>
-        <p>The <a href="#model-comparison-heading">comparison examples</a> use the Experiment 2B stage-1 and stage-2 final-epoch checkpoints. The <code>_fix</code> suffix denotes a checkpoint converted for spconv compatibility; the 3B file listed above is unconverted. See the <a href="https://github.com/LNSOTOM/fvc_structure/blob/main/ForestFormer3D/README_ForAINetV2_experiments.md" target="_blank" rel="noopener">experiment runbook</a> for checkpoint conversion and evaluation. Preserve each checkpoint with its config, class mapping, split lists, software environment, training provenance and checksum; verify the exact checkpoint before comparing results.</p>
+        <p><code>_fix</code> marks a checkpoint converted for spconv compatibility (the 3B file is unconverted); the <a href="https://github.com/LNSOTOM/fvc_structure/blob/main/ForestFormer3D/README_ForAINetV2_experiments.md" target="_blank" rel="noopener">experiment runbook</a> covers conversion. The <a href="#model-comparison-heading">comparison viewer</a> uses the 2B stage-1 and stage-2 checkpoints. Keep each checkpoint with its config, class mapping, split lists and checksum.</p>
 
         <h3 id="segmentanytree">SegmentAnyTree | Instance segmentation</h3>
         <div class="metadata">
@@ -842,8 +834,13 @@ python phase_2_lidar_coregistration/gefolki/python_myscripts/align_lidar_with_fl
             </ul>
           </div>
         </div>
-        <div class="note"><strong>Coordinates and safe outputs.</strong> The inference pipeline recentres points and the merge restores that pipeline's input frame; a Phase 5 PLY is already local, so retain its separate offset to recover global coordinates. The LAS writer creates a new header: check CRS rather than assuming it was preserved. Use a new output directory; the standalone inference script defaults to clearing its output directory if its third argument is omitted.</div>
-        <p class="muted">The saved scatter plot shows 15 medium-L1 files from an existing offline analysis; each point represents one file. Its F1 and coverage values depend on that run's inputs and evaluation settings and should not be assumed to reproduce the paper's reported results.</p>
+        <div class="note"><strong>Coordinates and outputs.</strong>
+          <ul>
+            <li>Keep the Phase 5 offset: the merge restores the PLY's local frame, not global coordinates.</li>
+            <li>Check the CRS of the output LAS; the writer creates a new header.</li>
+            <li>Use a new output directory: the standalone inference script clears its output directory if you omit its third argument.</li>
+          </ul></div>
+        <p class="muted">The scatter plot shows 15 medium-L1 files from an earlier offline analysis (one point per file); it is not a reproduction of the paper's results.</p>
 
         <h3 id="model-comparison-heading">Explore the model results</h3>
         <p>Compare ForestFormer3D reference labels and saved predictions for forest (Experiment 1A), medium-density rangeland (Experiment 2B, stage 1) and low-density rangeland (Experiment 2B, stage 2).</p>
@@ -935,16 +932,13 @@ python phase_2_lidar_coregistration/gefolki/python_myscripts/align_lidar_with_fl
       <section id="installation" class="phase">
         <div class="phase-label">Package | Installation</div>
         <h2>Install fvc3d</h2>
-        <p>Install <code>fvc3d</code> with Python 3.10 or newer. If you set up the shared <a href="#setup"><code>fvc_structure</code> environment</a>, it already has fvc3d's dependencies: activate it and run the <code>pip install</code> below.</p>
-        <div class="command" data-label="Install fvc3d"><pre><code>pip install fvc3d</code></pre></div>
-        <p>For the <a href="#api-plot">plotting functions</a>, install the <code>plot</code> extra, which adds Matplotlib:</p>
-        <div class="command" data-label="Install with plotting"><pre><code>pip install "fvc3d[plot]"</code></pre></div>
-        <p>Check that it imports:</p>
-        <div class="command" data-label="Check fvc3d"><pre><code>python -c "import fvc3d; print('fvc3d', fvc3d.__version__)"</code></pre></div>
-        <p>Use an active Python environment for these commands, then <a href="#python-api">run label transfer</a>.</p>
+        <p>Needs Python 3.10 or newer. The shared <a href="#setup"><code>fvc_structure</code> environment</a> already has the dependencies.</p>
+        <div class="command" data-label="Install fvc3d"><pre><code>pip install fvc3d                # or "fvc3d[plot]" to add the plotting functions
+python -c "import fvc3d; print('fvc3d', fvc3d.__version__)"</code></pre></div>
+        <p>Then <a href="#python-api">label your first tile</a>.</p>
         <h3 id="installation-development-version">Development version</h3>
         <div class="command" data-label="Install development version"><pre><code>pip install "fvc3d @ git+https://github.com/LNSOTOM/fvc_structure.git"</code></pre></div>
-        <p>In a clone of the repository, <code>uv sync --locked</code> installs <code>fvc3d</code> from the lock file. The paper's Phase 1–5 workflow uses the micromamba environment; see <a href="#setup">Set up the workflow environment</a>.</p>
+        <p>In a clone of the repository, <code>uv sync --locked</code> installs it from the lock file.</p>
       </section>
 
       <section id="python-api" class="phase">
@@ -992,7 +986,6 @@ result.confidence       # Stage 4 class probability, NaN where not evaluated
 result.metrics          # counts and statistics for each stage
 result.alignment        # AlignmentReport
 result.quality          # QualityReport: the paper's three diagnostics (below)</code></pre></div>
-        <p>Expand the tile 109 summary to see the alignment and quality diagnostics.</p>
         <details>
           <summary>Tile 109 output</summary>
           <pre class="output"><code>Labelled 401,307 of 1,593,979 points (25.2%); 52 mallee crowns
@@ -1014,8 +1007,7 @@ Height plausibility of refined classes (median Z_norm, % outside configured rang
   mallee        n=  377,940  median 0.62 m  outside 75.8%
 Mallee crown-instance retention: 52 treeIDs / 54 watershed crowns = 96.3%</code></pre>
         </details>
-        <p>The quality report holds the paper's three diagnostics; see <a href="#api-quality">quality diagnostics</a>.</p>
-        <p class="muted">As in the paper, shrub and mallee points mostly fall below their configured ranges: every point under a labelled pixel keeps its label, including ground under the canopy. Woody debris is absent after consolidation because Stage 5 turns it into mallee above 0.5 m and drops the rest.</p>
+        <p class="muted">The three <a href="#api-quality">quality diagnostics</a> are the paper's. As in the paper, shrub and mallee points mostly fall below their configured ranges: every point under a labelled pixel keeps its label, including ground under the canopy. Woody debris is absent after consolidation because Stage 5 turns it into mallee above 0.5 m and drops the rest.</p>
         <p>The output is LAS 1.4 and keeps the input's CRS, scale and offset. It holds labelled points only; <code>keep="all"</code> writes every point.</p>
 
         <h3 id="api-plot">Plot the result</h3>
@@ -1047,7 +1039,7 @@ fvc3d.plot.crowns(result)</code></pre></div>
         <p>Each function accepts <code>ax=</code> to draw into an existing Matplotlib figure and <code>colors={code: "#rrggbb"}</code> to change colours, and returns the axes for further styling.</p>
 
         <h3 id="python-api-process-a-folder-of-tiles">Process a folder of tiles</h3>
-        <p>From a repository clone, run the example script to pair files by the last number in their names (<code>mask.109.tif</code> with <code>z_norm.109.las</code>), skips tiles that fail the alignment check, and writes <code>metrics.csv</code>:</p>
+        <p>From a repository clone, the example script pairs files by the last number in their names (<code>mask.109.tif</code> with <code>z_norm.109.las</code>), skips tiles that fail the alignment check, and writes <code>metrics.csv</code>:</p>
         <div class="command" data-label="Batch transfer"><pre><code>uv run python examples/transfer_labels.py --batch labels_dir/ lidar_dir/ out_dir/</code></pre></div>
         <p>For the paper's data, add <code>--class-map paper</code>:</p>
         <div class="command" data-label="Batch transfer on paper data"><pre><code>uv run python examples/transfer_labels.py --batch --class-map paper label_transfer_medium/2_structure_label_raster/ label_transfer_medium/5_lidar_znorm/ out_dir/</code></pre></div>
@@ -1142,7 +1134,7 @@ print(result.summary())</code></pre></div>
         <p class="muted">Only <code>classes</code> and <code>height_ranges</code> are required. This example runs the method on the three classes directly, without the paper's woody-debris merge and promotion rules, so it keeps fewer leaf points than the paper (346,396 against 377,940). To reproduce the paper's ground, wood and leaf labels, use <a href="#api-forestformer"><code>classes="FOR-instanceV2"</code></a> (see the Quick start).</p>
 
         <h3 id="api-settings">Change method settings</h3>
-        <p>To test a smaller voxel size, rerun <a href="#api-try">Calperum tile 109</a> after extracting the study data. Keep <code>class_map="paper"</code> for the published raster codes and write to a new file so you can compare runs.</p>
+        <p>Pass <code>config</code> to change a setting. For example, rerun <a href="#api-try">Calperum tile 109</a> with 5 cm voxels and write to a new file to compare runs:</p>
         <div class="command" data-label="Run tile 109 with 5 cm voxels"><pre><code>from pathlib import Path
 
 from fvc3d import transfer_labels
@@ -1156,7 +1148,7 @@ result = transfer_labels(
     config={"voxel_size_xy": 0.05, "voxel_size_z": 0.05},
 )
 print(result.summary())</code></pre></div>
-        <p>Compare the labelled point count, class counts and <a href="#api-quality">quality diagnostics</a> with the default 10 cm run. To reuse settings across tiles, pass a YAML file as <code>config</code>.</p>
+        <p>Compare the counts and <a href="#api-quality">quality diagnostics</a> with the default 10 cm run. To reuse settings across tiles, pass a YAML file as <code>config</code>.</p>
         <div class="analysis-table-wrap">
           <table class="analysis-table">
             <caption>Commonly changed settings; all are in <a href="https://github.com/LNSOTOM/fvc_structure/blob/main/configs/transfer_labels.yaml" target="_blank" rel="noopener">configs/transfer_labels.yaml</a></caption>
