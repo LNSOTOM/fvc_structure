@@ -418,8 +418,8 @@
           <a href="#overview">Overview</a>
           <a href="#setup">Setup</a>
           <a href="#phase-1">Research phases</a>
-          <a href="#models">3D deep learning models</a>
           <a href="#experiments">Experiments</a>
+          <a href="#models">3D deep learning models</a>
           <a href="#installation">fvc3d package</a>
           <a href="#python-api">Quick start</a>
           <a href="#api-reference">API reference</a>
@@ -488,9 +488,9 @@
         <a href="#phase-4">4. 3D LiDAR prep</a>
         <a class="subsection" href="#label-transfer-quality">Label transfer and error</a>
         <a href="#phase-5">5. Model input prep</a>
+        <a href="#experiments">Experiments</a>
         <a href="#models">3D deep learning models</a>
         <a class="subsection" href="#model-comparison-heading">Explore model results</a>
-        <a href="#experiments">Experiments</a>
         <strong>Package: fvc3d</strong>
         <a href="#installation">Installation</a>
         <a href="#python-api">Quick start</a>
@@ -572,7 +572,7 @@
               <tr><th scope="row"><a href="#phase-3">3. 2D imagery prep</a></th><td>Shared environment, <code>fvc_structure</code></td><td><a href="https://github.com/LNSOTOM/fvc_structure/blob/main/phase_3_2D_imagery_prep/REPRODUCIBILITY.md" target="_blank" rel="noopener">Phase 3 setup guide</a></td></tr>
               <tr><th scope="row"><a href="#phase-4">4. 3D LiDAR prep</a></th><td>Shared environment, <code>fvc_structure</code> (includes PDAL), <strong>or <code>fvc3d</code> in the uv environment</strong></td><td><a href="https://github.com/LNSOTOM/fvc_structure/blob/main/phase_4_3D_lidar_prep/REPRODUCIBILITY.md" target="_blank" rel="noopener">Phase 4 setup guide</a> or <a href="#python-api">Quick start</a></td></tr>
               <tr><th scope="row"><a href="#phase-5">5. Model input prep</a></th><td>Shared environment, <code>fvc_structure</code></td><td><a href="https://github.com/LNSOTOM/fvc_structure/blob/main/phase_5_3d_cnn_training/REPRODUCIBILITY.md" target="_blank" rel="noopener">Phase 5 setup guide</a></td></tr>
-              <tr><th scope="row"><a href="#models">3D deep learning models and experiments</a></th><td>Linux with an NVIDIA GPU and Docker</td><td><a href="#models">3D deep learning models</a></td></tr>
+              <tr><th scope="row"><a href="#experiments">Experiments and 3D deep learning models</a></th><td>Linux with an NVIDIA GPU and Docker</td><td><a href="#models">3D deep learning models</a></td></tr>
             </tbody>
           </table>
         </div>
@@ -732,18 +732,58 @@ python phase_2_lidar_coregistration/gefolki/python_myscripts/align_lidar_with_fl
           <summary>File codes and exporter checks</summary>
           <p>Historical LAS codes 64–68 map to PLY IDs 1–5 in the order forb, woody debris, hummock, shrub and mallee. The ForestFormer exporter maps sets 1/4/5 and 3/4/5 to 0/1/2 but leaves mixed 1/3/4/5 and forb-only sets unchanged. Some evaluation configs map shrub to ground. Check the exported masks and the active config against the paper’s mapping.</p>
         </details>
-        <p id="phase-5-check-the-three-class-model-handoff"><strong>Next.</strong> Take the PLY and offset to <a href="#models">3D deep learning models</a> for dataset creation and evaluation.</p>
+        <p id="phase-5-check-the-three-class-model-handoff"><strong>Next.</strong> Read the <a href="#experiments">experimental design</a>, then take the PLY and offset to the <a href="#models">3D deep learning models</a>.</p>
+      </section>
+
+      <section id="experiments" class="phase">
+        <div class="phase-label">Experiments</div>
+        <h2>Experimental design</h2>
+        <p>The paper tests how well forest-trained models transfer to Calperum rangelands and whether labelled rangeland tiles improve performance. The primary rangeland experiments use L1 LiDAR. Supplementary comparisons use L2.</p>
+        <h3 id="experiments-paper-split-and-evaluation">Data splits and evaluation</h3>
+        <ul>
+          <li><strong>Experiment 1.</strong> Evaluate on the held-out FOR-instanceV2 forest split and all 15 tiles at each rangeland site.</li>
+          <li><strong>Experiments 2 and 3.</strong> Use the same train, validation and test splits. Medium density uses 10, 3 and 2 tiles. Low density uses 10, 2 and 3 tiles. The primary results use final-epoch checkpoints.</li>
+          <li><strong>Metrics.</strong> ForestFormer3D reports class IoU and mIoU. Both models report instance precision, recall, F1 and coverage. A predicted instance matches a reference at point-wise IoU ≥ 0.5.</li>
+        </ul>
+        <div class="phase-overview">
+          <div class="panel">
+            <h3 id="experiments-experiment-steps">Three experiment designs</h3>
+            <ol class="step-gallery">
+              <li><strong>Experiment 1 | Zero-shot transfer.</strong>
+                <svg viewBox="0 0 360 110" role="img" aria-label="Apply forest-pretrained models to forest and rangeland without fine-tuning"><use href="#visual-file" x="48" y="5" width="60" height="60"/><text x="78" y="92">Forest weights</text><text class="diagram-arrow" x="180" y="49">→</text><use href="#visual-points" x="252" y="5" width="60" height="60"/><text x="282" y="92">Forest + range</text></svg>
+                <dl class="step-metadata"><dt>Models</dt><dd>1A ForestFormer3D; 1B SegmentAnyTree as instance-only reference.</dd><dt>Input</dt><dd>Pretrained models; forest test split and rangeland tiles.</dd><dt>Output</dt><dd>Semantic and instance metrics for ForestFormer3D; instance metrics for SegmentAnyTree.</dd></dl>
+              </li>
+              <li><strong>Experiment 2 | Few-shot fine-tuning.</strong>
+                <svg viewBox="0 0 360 110" role="img" aria-label="Adapt forest-pretrained ForestFormer3D jointly or sequentially using labelled medium and low density tiles"><use href="#visual-file" x="38" y="5" width="55" height="55"/><text x="65" y="92">Forest weights</text><use href="#visual-stack" x="152" y="5" width="55" height="55"/><text x="180" y="92">Labelled tiles</text><use href="#visual-check" x="267" y="5" width="55" height="55"/><text x="294" y="92">Held-out test</text></svg>
+                <dl class="step-metadata"><dt>Variants</dt><dd>2A joint medium + low; 2B curriculum medium → low, with stage 2 initialized from stage 1.</dd><dt>Input</dt><dd>Forest-pretrained checkpoint and L1 training/validation tiles.</dd><dt>Output</dt><dd>Adapted checkpoints, predictions and held-out metrics.</dd></dl>
+              </li>
+              <li><strong>Experiment 3 | Training from scratch.</strong>
+                <svg viewBox="0 0 360 110" role="img" aria-label="Train randomly initialized ForestFormer3D models with joint or single-site rangeland data"><use href="#visual-stack" x="48" y="5" width="60" height="60"/><text x="78" y="92">Rangeland tiles</text><text class="diagram-arrow" x="180" y="49">→</text><use href="#visual-file" x="252" y="5" width="60" height="60"/><text x="282" y="92">Scratch model</text></svg>
+                <dl class="step-metadata"><dt>Variants</dt><dd>3A joint; 3B medium only; 3C low only.</dd><dt>Input</dt><dd>Randomly initialized ForestFormer3D and the same L1 site splits as Experiment 2.</dd><dt>Output</dt><dd>Scratch checkpoints, predictions and held-out metrics.</dd></dl>
+              </li>
+            </ol>
+          </div>
+        </div>
+        <h3 id="experiments-results">Read the results</h3>
+        <p>Curriculum fine-tuning achieved the highest reported rangeland semantic scores, with 49.6% mIoU at medium density and 63.1% at low density. Site-specific training from scratch reached 38.07% and 30.21%, respectively. Experiment 1 used all rangeland tiles, while Experiments 2 and 3 report on held-out subsets. The low-density held-out subset had no reference mallee crowns. See Tables 7–10 in the <a href="https://doi.org/10.31223/X5948M">preprint</a>.</p>
+        <div class="resources">
+          <strong>Resources:</strong>
+          <a href="https://github.com/LNSOTOM/fvc_structure/blob/main/ForestFormer3D/README_ForAINetV2_experiments.md" target="_blank" rel="noopener">ForestFormer3D experiment runbook</a> ·
+          <a href="https://github.com/LNSOTOM/fvc_structure/blob/main/SegmentAnyTree/README_ForAINetV2_multi_gpu_inference.md" target="_blank" rel="noopener">SegmentAnyTree inference and metrics</a> ·
+          <a href="#model-comparison-heading">Interactive model comparison</a>
+        </div>
+        <p><strong>Next.</strong> Run these experiments with the <a href="#models">3D deep learning models</a>.</p>
       </section>
 
       <section id="models" class="phase">
         <div class="phase-label">3D deep learning models</div>
         <h2>From labelled tiles to model predictions</h2>
-        <p>Start with the labelled PLY tiles and coordinate offsets from <a href="#phase-5">Phase 5</a>. Choose a model below, then match its predictions to the source tiles before evaluating or mapping them.</p>
+        <p>To run the <a href="#experiments">experiments</a>, start with the labelled PLY tiles and coordinate offsets from <a href="#phase-5">Phase 5</a>. Choose a model below, then match its predictions to the source tiles before evaluating or mapping them.</p>
         <div class="facts cards">
           <div class="panel"><strong>ForestFormer3D</strong><p>Build the model dataset, then train or evaluate a checkpoint for semantic and instance segmentation.</p><a href="#forestformer">ForestFormer3D steps</a></div>
           <div class="panel"><strong>SegmentAnyTree</strong><p>Run pretrained inference on the PLY tiles, then compare predicted tree instances with the reference crowns.</p><a href="#segmentanytree">SegmentAnyTree steps</a></div>
         </div>
-        <div class="note"><strong>Keep these files together.</strong> Retain the Phase 4 LAS and its CRS, the Phase 5 PLY and offset, and the scene IDs, class mapping and split lists. Record any extra offset added by the model so you can restore global coordinates.</div>
+        <div class="note"><strong>Keep these files together.</strong> Retain the Phase 4 LAS and its CRS, the Phase 5 PLY and offset, and the scene IDs, class mapping and split lists. Record any extra offset added by the model so you can restore global coordinates. For each run, also save the model config, checkpoint, logs and predictions.</div>
         <p>The models need Linux with an NVIDIA GPU and Docker (on Windows, use WSL with GPU support).</p>
 
         <h3 id="forestformer">ForestFormer3D | Semantic and instance segmentation</h3>
@@ -884,47 +924,6 @@ python phase_2_lidar_coregistration/gefolki/python_myscripts/align_lidar_with_fl
           <noscript>Enable JavaScript to view the point-cloud comparisons.</noscript>
         </div>
         <p class="muted">Both views share a deterministic sample of up to 60,000 points, rounded to 1 mm; use full data for metrics. Instance colours repeat independently and do not imply matches. Counts are unique saved IDs, not necessarily the paper's post-processed counts. A colour-blind-friendly semantic palette and numeric labels are available. <a href="https://github.com/LNSOTOM/fvc_structure/blob/main/phase_5_3d_cnn_training/REPRODUCIBILITY.md" target="_blank" rel="noopener">Rebuild information</a>.</p>
-        <p><strong>Next.</strong> Use the <a href="#experiments">experiment protocol</a> to select the split, checkpoint and metrics for your run.</p>
-      </section>
-
-      <section id="experiments" class="phase">
-        <div class="phase-label">Experiments</div>
-        <h2>Experimental design</h2>
-        <p>The paper tests how well forest-trained models transfer to Calperum rangelands and whether labelled rangeland tiles improve performance. The primary rangeland experiments use L1 LiDAR. Supplementary comparisons use L2.</p>
-        <h3 id="experiments-paper-split-and-evaluation">Data splits and evaluation</h3>
-        <ul>
-          <li><strong>Experiment 1.</strong> Evaluate on the held-out FOR-instanceV2 forest split and all 15 tiles at each rangeland site.</li>
-          <li><strong>Experiments 2 and 3.</strong> Use the same train, validation and test splits. Medium density uses 10, 3 and 2 tiles. Low density uses 10, 2 and 3 tiles. The primary results use final-epoch checkpoints.</li>
-          <li><strong>Metrics.</strong> ForestFormer3D reports class IoU and mIoU. Both models report instance precision, recall, F1 and coverage. A predicted instance matches a reference at point-wise IoU ≥ 0.5.</li>
-        </ul>
-        <div class="phase-overview">
-          <div class="panel">
-            <h3 id="experiments-experiment-steps">Three experiment designs</h3>
-            <ol class="step-gallery">
-              <li><strong>Experiment 1 | Zero-shot transfer.</strong>
-                <svg viewBox="0 0 360 110" role="img" aria-label="Apply forest-pretrained models to forest and rangeland without fine-tuning"><use href="#visual-file" x="48" y="5" width="60" height="60"/><text x="78" y="92">Forest weights</text><text class="diagram-arrow" x="180" y="49">→</text><use href="#visual-points" x="252" y="5" width="60" height="60"/><text x="282" y="92">Forest + range</text></svg>
-                <dl class="step-metadata"><dt>Models</dt><dd>1A ForestFormer3D; 1B SegmentAnyTree as instance-only reference.</dd><dt>Input</dt><dd>Pretrained models; forest test split and rangeland tiles.</dd><dt>Output</dt><dd>Semantic and instance metrics for ForestFormer3D; instance metrics for SegmentAnyTree.</dd></dl>
-              </li>
-              <li><strong>Experiment 2 | Few-shot fine-tuning.</strong>
-                <svg viewBox="0 0 360 110" role="img" aria-label="Adapt forest-pretrained ForestFormer3D jointly or sequentially using labelled medium and low density tiles"><use href="#visual-file" x="38" y="5" width="55" height="55"/><text x="65" y="92">Forest weights</text><use href="#visual-stack" x="152" y="5" width="55" height="55"/><text x="180" y="92">Labelled tiles</text><use href="#visual-check" x="267" y="5" width="55" height="55"/><text x="294" y="92">Held-out test</text></svg>
-                <dl class="step-metadata"><dt>Variants</dt><dd>2A joint medium + low; 2B curriculum medium → low, with stage 2 initialized from stage 1.</dd><dt>Input</dt><dd>Forest-pretrained checkpoint and L1 training/validation tiles.</dd><dt>Output</dt><dd>Adapted checkpoints, predictions and held-out metrics.</dd></dl>
-              </li>
-              <li><strong>Experiment 3 | Training from scratch.</strong>
-                <svg viewBox="0 0 360 110" role="img" aria-label="Train randomly initialized ForestFormer3D models with joint or single-site rangeland data"><use href="#visual-stack" x="48" y="5" width="60" height="60"/><text x="78" y="92">Rangeland tiles</text><text class="diagram-arrow" x="180" y="49">→</text><use href="#visual-file" x="252" y="5" width="60" height="60"/><text x="282" y="92">Scratch model</text></svg>
-                <dl class="step-metadata"><dt>Variants</dt><dd>3A joint; 3B medium only; 3C low only.</dd><dt>Input</dt><dd>Randomly initialized ForestFormer3D and the same L1 site splits as Experiment 2.</dd><dt>Output</dt><dd>Scratch checkpoints, predictions and held-out metrics.</dd></dl>
-              </li>
-            </ol>
-          </div>
-        </div>
-        <h3 id="experiments-results">Read the results</h3>
-        <p>Curriculum fine-tuning achieved the highest reported rangeland semantic scores, with 49.6% mIoU at medium density and 63.1% at low density. Site-specific training from scratch reached 38.07% and 30.21%, respectively. Experiment 1 used all rangeland tiles, while Experiments 2 and 3 report on held-out subsets. The low-density held-out subset had no reference mallee crowns. See Tables 7–10 in the <a href="https://doi.org/10.31223/X5948M">preprint</a>.</p>
-        <div class="note"><strong>Before reproducing a run.</strong> Verify the <a href="#class-conventions">three-class mapping</a>, instance evaluation policy and tile lists. Save the model config, checkpoint, logs and predictions with the <a href="#models">source files and coordinate offsets</a>.</div>
-        <div class="resources">
-          <strong>Resources:</strong>
-          <a href="https://github.com/LNSOTOM/fvc_structure/blob/main/ForestFormer3D/README_ForAINetV2_experiments.md" target="_blank" rel="noopener">ForestFormer3D experiment runbook</a> ·
-          <a href="https://github.com/LNSOTOM/fvc_structure/blob/main/SegmentAnyTree/README_ForAINetV2_multi_gpu_inference.md" target="_blank" rel="noopener">SegmentAnyTree inference and metrics</a> ·
-          <a href="#model-comparison-heading">Interactive model comparison</a>
-        </div>
         <p><strong>Next.</strong> That completes the reproduction workflow. To label your own point clouds, use the <a href="#installation">fvc3d package</a>.</p>
       </section>
 
