@@ -143,6 +143,10 @@
     .step-gallery a img { cursor: zoom-in; }
     .step-gallery svg { color: #3e3e75; font: 13px var(--font); text-anchor: middle; }
     .step-gallery .diagram-arrow { font-size: 30px; fill: #4e1f6e; }
+    .flow-line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 4px 0 0; font-size: .88rem; }
+    .flow-line .chip { padding: 4px 11px; border: 1px solid var(--accent); border-radius: 6px; background: transparent; color: var(--ink); font-weight: 600; white-space: nowrap; }
+    .flow-line .flow-next { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+    .flow-line .flow-arrow { color: var(--accent); font-size: 1.2rem; line-height: 1; }
     .step-gallery small { display: block; color: var(--muted); line-height: 1.4; margin-top: 7px; }
     .metadata { margin: 14px 0 0; padding: 12px 14px; background: #e8f7f5; border: 1px solid var(--line); border-radius: 6px; font-size: .88rem; line-height: 1.5; }
     .metadata h3 { margin: 0 0 6px; font-size: .95rem; }
@@ -387,26 +391,6 @@
   <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
 </head>
 <body>
-  <svg aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden">
-    <symbol id="visual-file" viewBox="0 0 60 60">
-      <path d="M12 5h25l11 11v39H12z M37 5v12h11 M19 26h22 M19 33h22 M19 40h16" fill="none" stroke="currentColor" stroke-width="2.5"/>
-    </symbol>
-    <symbol id="visual-points" viewBox="0 0 60 60">
-      <g fill="currentColor"><circle cx="11" cy="42" r="3"/><circle cx="20" cy="26" r="3"/><circle cx="29" cy="36" r="3"/><circle cx="38" cy="15" r="3"/><circle cx="47" cy="29" r="3"/><circle cx="51" cy="44" r="3"/><circle cx="15" cy="13" r="3"/><circle cx="33" cy="49" r="3"/><circle cx="28" cy="9" r="3"/></g>
-    </symbol>
-    <symbol id="visual-grid" viewBox="0 0 60 60">
-      <path d="M7 7h46v46H7z M7 22h46 M7 37h46 M22 7v46 M37 7v46" fill="none" stroke="currentColor" stroke-width="2.5"/>
-    </symbol>
-    <symbol id="visual-polygons" viewBox="0 0 60 60">
-      <path d="M5 10 25 6 29 24 11 31z M34 10 53 7 55 27 35 25z M9 37 29 28 31 52 12 54z M36 32 53 32 50 53 35 51z" fill="none" stroke="currentColor" stroke-width="2.5"/>
-    </symbol>
-    <symbol id="visual-stack" viewBox="0 0 60 60">
-      <path d="M7 20 30 8 53 20 30 32z M7 29 30 41 53 29 M7 38 30 50 53 38" fill="none" stroke="currentColor" stroke-width="2.5"/>
-    </symbol>
-    <symbol id="visual-check" viewBox="0 0 60 60">
-      <circle cx="30" cy="30" r="23" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="m18 30 8 8 17-17" fill="none" stroke="currentColor" stroke-width="3"/>
-    </symbol>
-  </svg>
   <header class="top">
     <div class="top-inner">
       <details class="top-menu">
@@ -750,15 +734,15 @@ python phase_2_lidar_coregistration/gefolki/python_myscripts/align_lidar_with_fl
             <h3 id="experiments-experiment-steps">Three experiment designs</h3>
             <ol class="step-gallery">
               <li><strong>Experiment 1 | Zero-shot transfer.</strong>
-                <svg viewBox="0 0 360 110" role="img" aria-label="Apply forest-pretrained models to forest and rangeland without fine-tuning"><use href="#visual-file" x="48" y="5" width="60" height="60"/><text x="78" y="92">Forest weights</text><text class="diagram-arrow" x="180" y="49">→</text><use href="#visual-points" x="252" y="5" width="60" height="60"/><text x="282" y="92">Forest + range</text></svg>
+                <p class="flow-line"><span class="chip">Forest weights</span><span class="flow-next"><span class="flow-arrow" aria-hidden="true">→</span><span class="chip">Forest + Rangeland</span></span></p>
                 <dl class="step-metadata"><dt>Models</dt><dd>1A ForestFormer3D; 1B SegmentAnyTree as instance-only reference.</dd><dt>Input</dt><dd>Pretrained models; forest test split and rangeland tiles.</dd><dt>Output</dt><dd>Semantic and instance metrics for ForestFormer3D; instance metrics for SegmentAnyTree.</dd></dl>
               </li>
               <li><strong>Experiment 2 | Few-shot fine-tuning.</strong>
-                <svg viewBox="0 0 360 110" role="img" aria-label="Adapt forest-pretrained ForestFormer3D jointly or sequentially using labelled medium and low density tiles"><use href="#visual-file" x="38" y="5" width="55" height="55"/><text x="65" y="92">Forest weights</text><use href="#visual-stack" x="152" y="5" width="55" height="55"/><text x="180" y="92">Labelled tiles</text><use href="#visual-check" x="267" y="5" width="55" height="55"/><text x="294" y="92">Held-out test</text></svg>
+                <p class="flow-line"><span class="chip">Forest weights</span><span class="flow-next"><span class="flow-arrow" aria-hidden="true">→</span><span class="chip">Labelled tiles</span></span><span class="flow-next"><span class="flow-arrow" aria-hidden="true">→</span><span class="chip">Held-out test</span></span></p>
                 <dl class="step-metadata"><dt>Variants</dt><dd>2A joint medium + low; 2B curriculum medium → low, with stage 2 initialized from stage 1.</dd><dt>Input</dt><dd>Forest-pretrained checkpoint and L1 training/validation tiles.</dd><dt>Output</dt><dd>Adapted checkpoints, predictions and held-out metrics.</dd></dl>
               </li>
               <li><strong>Experiment 3 | Training from scratch.</strong>
-                <svg viewBox="0 0 360 110" role="img" aria-label="Train randomly initialized ForestFormer3D models with joint or single-site rangeland data"><use href="#visual-stack" x="48" y="5" width="60" height="60"/><text x="78" y="92">Rangeland tiles</text><text class="diagram-arrow" x="180" y="49">→</text><use href="#visual-file" x="252" y="5" width="60" height="60"/><text x="282" y="92">Scratch model</text></svg>
+                <p class="flow-line"><span class="chip">Rangeland tiles</span><span class="flow-next"><span class="flow-arrow" aria-hidden="true">→</span><span class="chip">Scratch model</span></span></p>
                 <dl class="step-metadata"><dt>Variants</dt><dd>3A joint; 3B medium only; 3C low only.</dd><dt>Input</dt><dd>Randomly initialized ForestFormer3D and the same L1 site splits as Experiment 2.</dd><dt>Output</dt><dd>Scratch checkpoints, predictions and held-out metrics.</dd></dl>
               </li>
             </ol>
@@ -794,36 +778,32 @@ python phase_2_lidar_coregistration/gefolki/python_myscripts/align_lidar_with_fl
             <dt>Paper settings</dt><dd>0.20 m voxels, 16 m cylindrical regions (check your config).</dd>
             <dt>Output</dt><dd>Semantic and instance predictions and metrics; checkpoints and logs when training.</dd></dl>
         </div>
+        <div class="note"><strong>Before you start.</strong>
+          <ol>
+            <li>Run the <a href="https://github.com/LNSOTOM/fvc_structure/blob/main/ForestFormer3D/README_quick_setup.md" target="_blank" rel="noopener">Docker and dataset quick setup</a>.</li>
+            <li>Check the <a href="#class-conventions">class mapping</a>: some evaluation configs map shrub differently from the paper. Compare it with your exported masks and active config.</li>
+          </ol></div>
         <div class="phase-overview">
           <div class="panel">
             <h4 id="models-processing-steps">Prepare and run</h4>
             <ol class="step-gallery">
               <li><strong>Check Phase 5 tiles and define the splits.</strong>
-                <svg viewBox="0 0 360 110" role="img" aria-label="Check PLY files and assign training, validation and test scenes"><use href="#visual-file" x="48" y="5" width="60" height="60"/><text x="78" y="92">PLY + offsets</text><text class="diagram-arrow" x="180" y="49">→</text><use href="#visual-check" x="252" y="5" width="60" height="60"/><text x="282" y="92">Labels + splits</text></svg>
+                <p class="flow-line"><span class="chip">PLY tiles + offsets</span><span class="flow-next"><span class="flow-arrow" aria-hidden="true">→</span><span class="chip">Check labels</span></span><span class="flow-next"><span class="flow-arrow" aria-hidden="true">→</span><span class="chip">Train / val / test splits</span></span></p>
                 <dl class="step-metadata"><dt>Checks</dt><dd>Class conversion, instance IDs and no train/test overlap.</dd></dl>
               </li>
               <li><strong>Export the model dataset.</strong>
                 <a href="./figures/phase5-model-arrays.png"><img src="./figures/phase5-model-arrays.png" alt="Historical model-array inspection showing semantic labels, tree instances, bounding boxes and global coordinates." loading="lazy"></a>
                 <small>DD0001 tile 106 dataset inspection, not a model prediction.</small>
-                <dl class="step-metadata"><dt>Checks</dt><dd>Point counts, labels and both coordinate offsets.</dd></dl>
+                <dl class="step-metadata"><dt>Output</dt><dd><code>forainetv2_instance_data/*_vert.npy</code>, <code>*_sem_label.npy</code>, <code>*_ins_label.npy</code>, <code>*_offsets.npy</code>, bounding boxes and <code>forainetv2_oneformer3d_infos_*.pkl</code>.</dd><dt>Checks</dt><dd>Point counts, labels and both coordinate offsets.</dd></dl>
               </li>
               <li><strong>Evaluate a checkpoint or train a model.</strong>
-                <svg viewBox="0 0 360 110" role="img" aria-label="Prepared dataset and selected checkpoint produce semantic and instance predictions"><use href="#visual-stack" x="38" y="5" width="55" height="55"/><text x="65" y="92">Dataset</text><use href="#visual-file" x="152" y="5" width="55" height="55"/><text x="180" y="92">Checkpoint</text><use href="#visual-points" x="267" y="5" width="55" height="55"/><text x="294" y="92">Predictions</text></svg>
-                <dl class="step-metadata"><dt>Checks</dt><dd>Dataset, checkpoint and class mapping match the experiment.</dd></dl>
+                <p class="flow-line"><span class="chip">Dataset</span><span class="flow-next"><span class="flow-arrow" aria-hidden="true">→</span><span class="chip">Checkpoint</span></span><span class="flow-next"><span class="flow-arrow" aria-hidden="true">→</span><span class="chip">Predictions</span></span></p>
+                <dl class="step-metadata"><dt>Output</dt><dd>Prediction PLY files with <code>semantic_pred</code>, <code>instance_pred</code> and <code>score</code>; checkpoints and logs when training.</dd><dt>Checks</dt><dd>Dataset, checkpoint and class mapping match the experiment.</dd></dl>
               </li>
             </ol>
           </div>
-          <div class="panel">
-            <h4 id="models-files-and-setup">Files and setup</h4>
-            <ul>
-              <li>Dataset: <code>forainetv2_instance_data/*_vert.npy</code>, <code>*_sem_label.npy</code>, <code>*_ins_label.npy</code>, <code>*_offsets.npy</code>, bounding boxes and <code>forainetv2_oneformer3d_infos_*.pkl</code>.</li>
-              <li>Predictions: PLY files with <code>semantic_pred</code>, <code>instance_pred</code> and <code>score</code>.</li>
-              <li><a href="https://github.com/LNSOTOM/fvc_structure/blob/main/ForestFormer3D/README_quick_setup.md" target="_blank" rel="noopener">Docker and dataset quick setup</a> · <a href="https://github.com/LNSOTOM/fvc_structure/blob/main/ForestFormer3D/README_ForAINetV2_experiments.md" target="_blank" rel="noopener">Experiment runbook</a></li>
-            </ul>
-          </div>
         </div>
-        <p>Run the quick setup first, then use the experiment runbook for splits, preprocessing, training and evaluation. Replace its example paths, GPU IDs and checkpoints with yours. The paper compares final-epoch models; record which checkpoint you evaluate.</p>
-        <div class="note"><strong>Check the class mapping first.</strong> Some evaluation configs map shrub differently from the paper. Compare the <a href="#class-conventions">class mapping</a>, exported masks and active config before running experiments.</div>
+        <p>The <a href="https://github.com/LNSOTOM/fvc_structure/blob/main/ForestFormer3D/README_ForAINetV2_experiments.md" target="_blank" rel="noopener">experiment runbook</a> has the commands for each step; replace its example paths, GPU IDs and checkpoints with yours. The paper compares final-epoch models, so record which checkpoint you evaluate.</p>
 
         <h3 id="checkpoint-deliverables">ForestFormer3D checkpoints</h3>
         <p><strong>Forest-pretrained baseline:</strong> The ForestFormer3D authors provide the pretrained model in <a href="https://zenodo.org/records/16742708" target="_blank" rel="noopener">FOR-instanceV2 on Zenodo</a>. Download <code>clean_forestformer.zip</code> and follow the <a href="https://github.com/LNSOTOM/fvc_structure/blob/main/ForestFormer3D/readme.md" target="_blank" rel="noopener">ForestFormer3D setup instructions</a>. This is the forest baseline, not a rangeland fine-tuned model.</p>
@@ -845,41 +825,32 @@ python phase_2_lidar_coregistration/gefolki/python_myscripts/align_lidar_with_fl
             <dt>Features</dt><dd>XYZ only; <code>treeID</code> is the reference for evaluation. The paper reports instance results only.</dd>
             <dt>Output</dt><dd>Merged LAS/LAZ with <code>PredInstance</code> and <code>PredSemantic</code>, plus per-GPU logs.</dd></dl>
         </div>
+        <div class="note"><strong>Before you start.</strong>
+          <ol>
+            <li>Follow the <a href="https://github.com/LNSOTOM/fvc_structure/blob/main/SegmentAnyTree/README.md" target="_blank" rel="noopener">model setup</a>.</li>
+            <li>Use a new output directory: the standalone inference script clears its output directory if you omit its third argument.</li>
+          </ol></div>
         <div class="phase-overview">
           <div class="panel">
             <h4 id="models-processing-steps-2">Run and evaluate</h4>
             <ol class="step-gallery">
               <li><strong>Prepare input tiles and reference IDs.</strong>
-                <svg viewBox="0 0 360 110" role="img" aria-label="Prepare PLY coordinates and ground-truth tree IDs for instance evaluation"><use href="#visual-file" x="48" y="5" width="60" height="60"/><text x="78" y="92">PLY tiles</text><text class="diagram-arrow" x="180" y="49">→</text><use href="#visual-check" x="252" y="5" width="60" height="60"/><text x="282" y="92">Check IDs</text></svg>
-                <dl class="step-metadata"><dt>Checks</dt><dd>Coordinates, label encoding and valid reference instances; use a new output folder.</dd></dl>
+                <p class="flow-line"><span class="chip">PLY tiles</span><span class="flow-next"><span class="flow-arrow" aria-hidden="true">→</span><span class="chip">Check IDs</span></span></p>
+                <dl class="step-metadata"><dt>Checks</dt><dd>Coordinates, label encoding and valid reference instances.</dd></dl>
               </li>
               <li><strong>Run zero-shot inference and merge outputs.</strong>
-                <svg viewBox="0 0 360 110" role="img" aria-label="A pretrained model groups points into predicted instances and writes merged results"><use href="#visual-points" x="48" y="5" width="60" height="60"/><text x="78" y="92">Input points</text><text class="diagram-arrow" x="180" y="49">→</text><use href="#visual-stack" x="252" y="5" width="60" height="60"/><text x="282" y="92">Instances</text></svg>
-                <dl class="step-metadata"><dt>Checks</dt><dd>Predicted instance field, point counts and coordinate frame.</dd></dl>
+                <p class="flow-line"><span class="chip">Input points</span><span class="flow-next"><span class="flow-arrow" aria-hidden="true">→</span><span class="chip">Instances</span></span></p>
+                <dl class="step-metadata"><dt>Output</dt><dd><code>final_results/RUN_ID/results/*.laz</code>; <code>PredInstance=0</code> marks a point with no tree.</dd><dt>Checks</dt><dd>Predicted instance field and point counts. The merge restores the PLY's local frame, so keep the Phase 5 offset for global coordinates, and check the output CRS (the writer creates a new header).</dd></dl>
               </li>
               <li><strong>Compare instances with reference crowns.</strong>
                 <a href="./figures/segmentanytree-medium-l1-f1-coverage.png"><img src="./figures/segmentanytree-medium-l1-f1-coverage.png" alt="Historical SegmentAnyTree medium-L1 per-file instance F1 versus coverage scatter plot." loading="lazy"></a>
-                <small>Medium-L1 offline metrics from the <a href="https://github.com/LNSOTOM/fvc_structure/tree/main/SegmentAnyTree/metrics/outputs" target="_blank" rel="noopener">saved outputs</a>, not a result generated by this page.</small>
+                <small>15 medium-L1 files (one point per file) from an earlier offline analysis in the <a href="https://github.com/LNSOTOM/fvc_structure/tree/main/SegmentAnyTree/metrics/outputs" target="_blank" rel="noopener">saved outputs</a>; not a reproduction of the paper's results.</small>
                 <dl class="step-metadata"><dt>Metrics</dt><dd>Precision, recall, F1 and coverage, matched at point-wise IoU ≥ 0.5; written as CSVs per file and region.</dd></dl>
               </li>
             </ol>
           </div>
-          <div class="panel">
-            <h4 id="models-files-and-setup-2">Files and setup</h4>
-            <ul>
-              <li>Results: <code>final_results/RUN_ID/results/*.laz</code>.</li>
-              <li><code>PredInstance=0</code> marks a point with no tree.</li>
-              <li><a href="https://github.com/LNSOTOM/fvc_structure/blob/main/SegmentAnyTree/README_ForAINetV2_multi_gpu_inference.md" target="_blank" rel="noopener">Multi-GPU inference and metrics runbook</a> · <a href="https://github.com/LNSOTOM/fvc_structure/blob/main/SegmentAnyTree/README.md" target="_blank" rel="noopener">Model setup</a></li>
-            </ul>
-          </div>
         </div>
-        <div class="note"><strong>Coordinates and outputs.</strong>
-          <ul>
-            <li>Keep the Phase 5 offset: the merge restores the PLY's local frame, not global coordinates.</li>
-            <li>Check the CRS of the output LAS; the writer creates a new header.</li>
-            <li>Use a new output directory: the standalone inference script clears its output directory if you omit its third argument.</li>
-          </ul></div>
-        <p class="muted">The scatter plot shows 15 medium-L1 files from an earlier offline analysis (one point per file); it is not a reproduction of the paper's results.</p>
+        <p>The <a href="https://github.com/LNSOTOM/fvc_structure/blob/main/SegmentAnyTree/README_ForAINetV2_multi_gpu_inference.md" target="_blank" rel="noopener">multi-GPU inference and metrics runbook</a> has the commands for each step.</p>
 
         <h3 id="model-comparison-heading">Explore the model results</h3>
         <p>Compare ForestFormer3D reference labels and saved predictions for forest (Experiment 1A), medium-density rangeland (Experiment 2B, stage 1) and low-density rangeland (Experiment 2B, stage 2).</p>
