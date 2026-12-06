@@ -32,7 +32,7 @@
 %     le cas, consultez % <http://www.gnu.org/licenses/gpl.txt
 
 
-function res = rank(I, rad)
+function res = rank_filter(I, rad)
 
 if(rad > 0)
     order = 1;

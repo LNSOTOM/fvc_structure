@@ -78,6 +78,12 @@ Use the repository's micromamba environment for Phases 1–5
 `uv sync --locked` as an alternative; see
 [REPRODUCIBILITY.md](REPRODUCIBILITY.md#environment-setup) for setup and usage.
 
+The flow scripts use Python by default. To run MATLAB's `GeFolki.m` without
+leaving the Python workflow, set `flow.backend: matlab` in the job config and
+install the MATLAB Engine API for Python that matches your MATLAB installation.
+The MATLAB backend also requires Image Processing Toolbox; see
+[REPRODUCIBILITY.md](REPRODUCIBILITY.md#configure-a-co-registration-job).
+
 ## GeFolki Algorithm
 
 GeFolki (Geoscience Extended Flow Optical Lucas-Kanade Iterative) is an optical flow method designed for geoscience applications. It computes dense displacement fields between image pairs using:

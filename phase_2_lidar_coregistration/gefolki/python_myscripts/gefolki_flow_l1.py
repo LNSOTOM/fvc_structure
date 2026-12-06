@@ -11,7 +11,7 @@ from phase2_config import add_gefolki_to_path, load_config
 
 add_gefolki_to_path()
 
-from python.algorithm import EFolki
+from gefolki_backend import calculate_flow
 from python.tools import wrapData
 
 # === Configuration (flow section of the job config) ===
@@ -64,16 +64,14 @@ pl.show()
 # === Calculate optical flow ===
 print("Calculating flow...\n")
 t0 = time.perf_counter()
-# EFolki parameters come from the config. L1 default handles displacement up
+# Flow parameters come from the config. L1 default handles displacement up
 # to ~64 px (radius [16, 8, 4], levels 6). For displacements > 64 px use
 # levels: 7 and radius: [32, 16, 8, 4] in the config.
-u, v = EFolki(
+u, v = calculate_flow(
     base_data,
     moving_data,
-    iteration=int(flow_cfg.get("iteration", 8)),
-    radius=list(flow_cfg.get("radius", [16, 8, 4])),
-    rank=int(flow_cfg.get("rank", 4)),
-    levels=int(flow_cfg.get("levels", 6)),
+    flow_cfg,
+    default_radius=[16, 8, 4],
 )
 
 # Mask the flow vectors for cleaner plotting

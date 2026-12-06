@@ -28,7 +28,7 @@ phase_2_lidar_coregistration/
 - `configs/coregistration_job.example.yml`: copy-and-edit job template describing one site + one LiDAR pass (paths and GeFolki parameters).
 - `gefolki/python_myscripts/phase2_config.py`: resolves the job config (`--config` flag, `FVC_PHASE2_CONFIG` env var, or `configs/coregistration_job.local.yml`) and puts the vendored GeFolki library on `sys.path`.
 - `gefolki_preprocess.py`: resamples the LiDAR DSM onto the imagery DSM grid (identical shape/CRS/transform).
-- `gefolki_flow_l1.py` / `gefolki_flow_l2.py`: compute the GeFolki (EFolki) optical flow between the imagery DSM (base) and the LiDAR DSM (moving); the L2 variant additionally normalises the DSMs and writes a residual map.
+- `gefolki_flow_l1.py` / `gefolki_flow_l2.py`: compute optical flow between the imagery DSM (base) and the LiDAR DSM (moving) using the configured backend (Python EFolki by default, or MATLAB GeFolki); the L2 variant additionally normalises the DSMs and writes a residual map.
 - `align_lidar_with_flow_l1.py` / `align_lidar_with_flow_l2.py`: smooth the flow field and apply it chunk-wise to the full-density LAS point cloud.
 - `step_0_checks/`: CRS inspection/reprojection helpers to run before co-registration.
 
@@ -74,6 +74,7 @@ Parameter guidance:
 
 - L1 flow: `radius: [16, 8, 4]`, `levels: 6` (up to ~64 px displacement); for larger displacements use `radius: [32, 16, 8, 4]`, `levels: 7`.
 - L2 flow: `radius: [8, 4, 2]`, `levels: 6`.
+- Set `flow.backend: matlab` to run the vendored `gefolki/matlab/GeFolki.m` from the Python workflow; the default is `python`. The MATLAB option requires MATLAB, its compatible Engine API for Python, and Image Processing Toolbox. `flow.matlab_contrast_adapt` controls the MATLAB algorithm's contrast-inversion handling.
 - `correction_direction: -1` inverts the flow; flip to `1` if visual checks show the correction is backwards.
 - `gaussian_sigma`: increase (3.0–4.0) if the corrected cloud shows holes, decrease (1.0) if the correction looks damped.
 
