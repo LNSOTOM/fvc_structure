@@ -27,6 +27,8 @@ phase_2_lidar_coregistration/
 │   │   ├── gefolki_preprocess.py      # DSM preprocessing
 │   │   ├── gefolki_flow_l1.py         # Flow computation (L1 sensor)
 │   │   ├── gefolki_flow_l2.py         # Flow computation (L2 sensor)
+│   │   ├── gefolki_backend.py         # Python/MATLAB flow backend selection
+│   │   ├── check_matlab_backend.py    # Check a flow backend on a known shift
 │   │   ├── align_lidar_with_flow_l1.py # Apply flow to points (L1)
 │   │   └── align_lidar_with_flow_l2.py # Apply flow to points (L2)
 │   ├── notebooks/                     # Interactive workflows
@@ -83,6 +85,19 @@ leaving the Python workflow, set `flow.backend: matlab` in the job config and
 install the MATLAB Engine API for Python that matches your MATLAB installation.
 The MATLAB backend also requires Image Processing Toolbox; see
 [REPRODUCIBILITY.md](REPRODUCIBILITY.md#configure-a-co-registration-job).
+
+To check a backend before running a full job, run `check_matlab_backend.py`.
+It shifts a synthetic DSM by a known amount (+3 columns, −2 rows), computes the
+flow with each backend you name, and prints the median shift each one recovers.
+With both backends, it also prints how far apart their flow fields are:
+
+```bash
+cd gefolki/python_myscripts
+python check_matlab_backend.py python   # Python only; needs no MATLAB
+python check_matlab_backend.py          # Python and MATLAB, compared
+```
+
+A working backend prints a median of about `u=+3.000 v=-2.000`.
 
 ## GeFolki Algorithm
 
