@@ -17,6 +17,8 @@ phase_2_lidar_coregistration/
 │   │   ├── gefolki_preprocess.py
 │   │   ├── gefolki_flow_l1.py
 │   │   ├── gefolki_flow_l2.py
+│   │   ├── gefolki_backend.py         # Python/MATLAB flow backend selection
+│   │   ├── check_matlab_backend.py    # Flow backend check on a known shift
 │   │   ├── align_lidar_with_flow_l1.py
 │   │   └── align_lidar_with_flow_l2.py
 │   └── notebooks/                     # Interactive versions + validation
@@ -29,6 +31,8 @@ phase_2_lidar_coregistration/
 - `gefolki/python_myscripts/phase2_config.py`: resolves the job config (`--config` flag, `FVC_PHASE2_CONFIG` env var, or `configs/coregistration_job.local.yml`) and puts the vendored GeFolki library on `sys.path`.
 - `gefolki_preprocess.py`: resamples the LiDAR DSM onto the imagery DSM grid (identical shape/CRS/transform).
 - `gefolki_flow_l1.py` / `gefolki_flow_l2.py`: compute optical flow between the imagery DSM (base) and the LiDAR DSM (moving) using the configured backend (Python EFolki by default, or MATLAB GeFolki); the L2 variant additionally normalises the DSMs and writes a residual map.
+- `gefolki_backend.py`: runs the flow with the backend named in `flow.backend` (`python` or `matlab`).
+- `check_matlab_backend.py`: checks a flow backend on a synthetic DSM with a known shift, without needing any site data (see [Check The Flow Backend](#check-the-flow-backend-optional)).
 - `align_lidar_with_flow_l1.py` / `align_lidar_with_flow_l2.py`: smooth the flow field and apply it chunk-wise to the full-density LAS point cloud.
 - `step_0_checks/`: CRS inspection/reprojection helpers to run before co-registration.
 
@@ -77,6 +81,22 @@ Parameter guidance:
 - Set `flow.backend: matlab` to run the vendored `gefolki/matlab/GeFolki.m` from the Python workflow; the default is `python`. The MATLAB option requires MATLAB, its compatible Engine API for Python, and Image Processing Toolbox. `flow.matlab_contrast_adapt` controls the MATLAB algorithm's contrast-inversion handling.
 - `correction_direction: -1` inverts the flow; flip to `1` if visual checks show the correction is backwards.
 - `gaussian_sigma`: increase (3.0–4.0) if the corrected cloud shows holes, decrease (1.0) if the correction looks damped.
+
+## Check The Flow Backend (Optional)
+
+Before a full run, check that the chosen flow backend works. The script shifts
+a synthetic DSM by +3 columns and −2 rows, computes the flow with the L1
+settings, and prints the median shift each backend recovers:
+
+```bash
+cd phase_2_lidar_coregistration/gefolki/python_myscripts
+python check_matlab_backend.py python   # Python backend only; needs no MATLAB
+python check_matlab_backend.py          # Python and MATLAB, compared
+```
+
+A working backend prints a median of about `u=+3.000 v=-2.000`; the Python
+backend takes under a second. With both backends, the last line gives the
+largest difference between their flow fields.
 
 ## Reproduce The Co-registration Run
 
