@@ -627,6 +627,14 @@ python phase_2_lidar_coregistration/gefolki/python_myscripts/align_lidar_with_fl
           <summary>L2 settings and alignment checks</summary>
           <p>For L2, keep the template settings and use <code>gefolki_flow_l2.py</code> and <code>align_lidar_with_flow_l2.py</code>. The <a href="https://github.com/LNSOTOM/fvc_structure/blob/main/phase_2_lidar_coregistration/REPRODUCIBILITY.md">Phase 2 reproducibility guide</a> documents the settings. Use the <a href="https://github.com/LNSOTOM/fvc_structure/blob/main/phase_2_lidar_coregistration/gefolki/notebooks/stats_align_lidar_with_flow.py.ipynb">validation notebook</a> to check alignment statistics.</p>
         </details>
+        <details id="phase-2-matlab-backend">
+          <summary>Run GeFolki in MATLAB (optional)</summary>
+          <p>The flow scripts use the Python GeFolki by default. To run the vendored MATLAB <code>GeFolki.m</code> from the same commands, set <code>flow.backend</code> to <code>matlab</code> in the job config. This needs MATLAB with Image Processing Toolbox and the matching MATLAB Engine API for Python, installed in the same environment. <code>flow.matlab_contrast_adapt</code> turns on the MATLAB algorithm’s contrast-inversion handling.</p>
+          <p>Before a full run, check a backend on a synthetic DSM shifted by +3 columns and −2 rows. A working backend prints a median of about <code>u=+3.000 v=-2.000</code>:</p>
+          <div class="command" data-label="Check the flow backend"><pre><code>python phase_2_lidar_coregistration/gefolki/python_myscripts/check_matlab_backend.py python   # Python only
+python phase_2_lidar_coregistration/gefolki/python_myscripts/check_matlab_backend.py          # Python and MATLAB, compared</code></pre></div>
+          <p>See <a href="https://github.com/LNSOTOM/fvc_structure/blob/main/phase_2_lidar_coregistration/REPRODUCIBILITY.md#check-the-flow-backend-optional" target="_blank" rel="noopener">Check the flow backend</a> in the Phase 2 guide.</p>
+        </details>
         <p><strong>Next.</strong> Prepare masks and predictor grids in <a href="#phase-3">Phase 3</a>. Keep the aligned point cloud for the tile-level ICP registration required by <a href="#phase-4">Phase 4</a>. That registration is not part of this repository: in the paper, each LiDAR tile was registered to the matching RGB dense point-cloud tile with Iterative Closest Point (ICP) in CloudCompare.</p>
       </section>
 
