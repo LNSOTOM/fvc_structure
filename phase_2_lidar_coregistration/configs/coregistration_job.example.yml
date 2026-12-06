@@ -18,6 +18,11 @@ preprocess:
   output: /absolute/path/to/lidar/dsm/crop_to_rgb/SASMDD0011_l2_dsm_03.tif
 
 flow:
+  # "python" uses the vendored EFolki implementation; "matlab" calls GeFolki.m
+  # through MATLAB Engine for Python (requires MATLAB and Image Processing Toolbox).
+  backend: python
+  # MATLAB backend only: enable contrast-inversion handling in GeFolki.m.
+  matlab_contrast_adapt: false
   # Fixed reference image (imagery DSM).
   base_image: /absolute/path/to/imagery/dsm/SASMDD0011_rgb_dsm_03.tif
   # Moving image (the preprocess output above).

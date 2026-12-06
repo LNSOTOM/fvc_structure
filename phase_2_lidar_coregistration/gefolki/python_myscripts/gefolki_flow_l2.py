@@ -12,7 +12,7 @@ from phase2_config import add_gefolki_to_path, load_config
 
 add_gefolki_to_path()
 
-from python.algorithm import EFolki
+from gefolki_backend import calculate_flow
 from python.tools import wrapData
 
 # === Configuration (flow section of the job config) ===
@@ -102,14 +102,15 @@ moving_norm = preprocess_dsm(moving_data, processing_mask)
 
 #%%
 # === Run GeFolki Optical Flow ===
-print("🔹 Calculating optical flow (EFolki)...")
+print(f"🔹 Calculating optical flow ({flow_cfg.get('backend', 'python')})...")
 t0 = time.perf_counter()
 
-u, v = EFolki(base_norm, moving_norm,
-              iteration=int(flow_cfg.get("iteration", 8)),
-              radius=list(flow_cfg.get("radius", [8, 4, 2])),
-              rank=int(flow_cfg.get("rank", 4)),
-              levels=int(flow_cfg.get("levels", 6)))
+u, v = calculate_flow(
+    base_norm,
+    moving_norm,
+    flow_cfg,
+    default_radius=[8, 4, 2],
+)
 
 t1 = time.perf_counter()
 print(f"✅ Flow calculated in {(t1 - t0)/60:.3f} minutes")
