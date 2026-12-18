@@ -2,7 +2,7 @@
   "title": "fvcStructureRangeland3D: 2D-to-3D label transfer and 3D vegetation model benchmarking for rangelands",
   "upload_type": "software",
   "version": "0.1.1",
-  "description": "<p>Python software and workflow for transferring 2D vegetation growth-form labels into georeferenced 3D UAS LiDAR point clouds (the <code>fvc3d</code> package), and for preparing the labelled tiles used to benchmark 3D vegetation models in semi-arid rangelands, as described in Sotomayor et al. (2026), <em>From 2D labels to 3D structure</em>.</p><p>Install: <code>pip install fvc3d</code>. Guide: https://lnsotom.github.io/fvc_structure/</p>",
+  "description": "<p>Python software and workflow for transferring 2D vegetation growth-form labels into georeferenced 3D UAS LiDAR point clouds (the <code>fvc3d</code> package), and for preparing the labelled tiles used to benchmark 3D vegetation models in semi-arid rangelands, as described in Sotomayor et al. (2026), <em>From 2D labels to 3D structure</em>, <em>ISPRS Open Journal of Photogrammetry and Remote Sensing</em>, 100169 (https://doi.org/10.1016/j.ophoto.2026.100169), part of the special issue <em>Advanced Uncrewed Vehicles solutions: at the crossroad of Remote Sensing, Computer Vision and Robotics</em>.</p><p>Install: <code>pip install fvc3d</code>. Guide: https://lnsotom.github.io/fvc_structure/</p>",
   "creators": [
     {
       "name": "Sotomayor, Laura N.",
@@ -24,6 +24,12 @@
       "identifier": "10.1016/j.ophoto.2026.100169",
       "relation": "isDescribedBy",
       "scheme": "doi",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://www.sciencedirect.com/special-issue/324110/advanced-uncrewed-vehicles-solutions-at-the-crossroad-of-remote-sensing-computer-vision-and-robotics",
+      "relation": "isPartOf",
+      "scheme": "url",
       "resource_type": "publication-article"
     },
     {

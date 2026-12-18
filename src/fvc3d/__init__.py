@@ -13,7 +13,9 @@ Quick start::
     print(result.summary())
 
 Method: Sotomayor et al. (2026), "From 2D labels to 3D structure",
+ISPRS Open Journal of Photogrammetry and Remote Sensing, 100169,
 https://doi.org/10.1016/j.ophoto.2026.100169
+Part of special issue: "Advanced Uncrewed Vehicles solutions: at the crossroad of Remote Sensing, Computer Vision and Robotics".
 """
 
 from .classes import FORINSTANCEV2_CLASSES, PAPER_CLASSES, ClassScheme

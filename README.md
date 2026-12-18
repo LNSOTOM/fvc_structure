@@ -180,7 +180,7 @@ If you use this code, please cite the paper that describes it:
 > vegetation models in rangeland ecosystems. *ISPRS Open Journal of Photogrammetry and Remote Sensing*, 100169.
 > https://doi.org/10.1016/j.ophoto.2026.100169
 >
-> Part of special issue: [*Advanced Uncrewed Vehicles solutions: at the crossroad of Remote Sensing, Computer Vision and Robotics*](https://www.sciencedirect.com/special-issue/324110/advanced-uncrewed-vehicles-solutions-at-the-crossroad-of-remote-sensing-computer-vision-and-robotics).
+> Part of special issue: <a href="https://www.sciencedirect.com/special-issue/324110/advanced-uncrewed-vehicles-solutions-at-the-crossroad-of-remote-sensing-computer-vision-and-robotics" target="_blank" rel="noopener noreferrer"><em>Advanced Uncrewed Vehicles solutions: at the crossroad of Remote Sensing, Computer Vision and Robotics</em></a>.
 
 GitHub's **Cite this repository** button gives the same reference (see [CITATION.cff](CITATION.cff)).
 

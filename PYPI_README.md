@@ -89,7 +89,7 @@ If you use `fvc3d`, please cite the paper:
 > (2026). From 2D labels to 3D structure: Scalable label transfer and
 > benchmarking of 3D vegetation models in rangeland ecosystems. *ISPRS Open Journal of Photogrammetry and Remote Sensing*, 100169. https://doi.org/10.1016/j.ophoto.2026.100169
 >
-> Part of special issue: [*Advanced Uncrewed Vehicles solutions: at the crossroad of Remote Sensing, Computer Vision and Robotics*](https://www.sciencedirect.com/special-issue/324110/advanced-uncrewed-vehicles-solutions-at-the-crossroad-of-remote-sensing-computer-vision-and-robotics).
+> Part of special issue: <a href="https://www.sciencedirect.com/special-issue/324110/advanced-uncrewed-vehicles-solutions-at-the-crossroad-of-remote-sensing-computer-vision-and-robotics" target="_blank" rel="noopener noreferrer"><em>Advanced Uncrewed Vehicles solutions: at the crossroad of Remote Sensing, Computer Vision and Robotics</em></a>.
 
 ## Acknowledgements
 

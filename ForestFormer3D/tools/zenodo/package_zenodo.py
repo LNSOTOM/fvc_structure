@@ -514,7 +514,10 @@ ForestFormer3D CC BY-NC 4.0, SegmentAnyTree MIT/BSD, GeFolki GPL-3.0.
 
 Data and models accompanying the article *From 2D labels to 3D structure:
 Scalable label transfer and benchmarking of 3D vegetation models in rangeland
-ecosystems* (Sotomayor, Lucieer, Turner, Barthelemy and Kattenborn; 2026, https://doi.org/10.1016/j.ophoto.2026.100169).
+ecosystems* (Sotomayor, Lucieer, Turner, Barthelemy and Kattenborn; 2026,
+*ISPRS Open Journal of Photogrammetry and Remote Sensing*, 100169,
+https://doi.org/10.1016/j.ophoto.2026.100169), part of the special issue
+*Advanced Uncrewed Vehicles solutions: at the crossroad of Remote Sensing, Computer Vision and Robotics* (https://www.sciencedirect.com/special-issue/324110/advanced-uncrewed-vehicles-solutions-at-the-crossroad-of-remote-sensing-computer-vision-and-robotics).
 
 Rangeland tiles come from two Calperum (South Australia) TERN sites:
 a medium-density site (grass hummock, shrub, mallee) and a low-density site

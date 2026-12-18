@@ -38,6 +38,7 @@ Source = "https://github.com/LNSOTOM/fvc_structure"
 Issues = "https://github.com/LNSOTOM/fvc_structure/issues"
 Releases = "https://github.com/LNSOTOM/fvc_structure/releases"
 Paper = "https://doi.org/10.1016/j.ophoto.2026.100169"
+"Special issue" = "https://www.sciencedirect.com/special-issue/324110/advanced-uncrewed-vehicles-solutions-at-the-crossroad-of-remote-sensing-computer-vision-and-robotics"
 
 [dependency-groups]
 # Tools for the phase_* research scripts and notebooks; not needed by fvc3d.
