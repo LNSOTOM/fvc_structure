@@ -13,7 +13,7 @@ Quick start::
     print(result.summary())
 
 Method: Sotomayor et al. (2026), "From 2D labels to 3D structure",
-https://doi.org/10.31223/X5948M
+https://doi.org/10.1016/j.ophoto.2026.100169
 """
 
 from .classes import FORINSTANCEV2_CLASSES, PAPER_CLASSES, ClassScheme

@@ -512,10 +512,9 @@ ForestFormer3D CC BY-NC 4.0, SegmentAnyTree MIT/BSD, GeFolki GPL-3.0.
     return f"""\
 # Rangeland 3D vegetation structure: labelled UAS LiDAR tiles and pre-trained ForestFormer3D models
 
-Data and models accompanying the preprint *From 2D labels to 3D structure:
+Data and models accompanying the article *From 2D labels to 3D structure:
 Scalable label transfer and benchmarking of 3D vegetation models in rangeland
-ecosystems* (Sotomayor, Lucieer, Turner, Barthelemy and Kattenborn; EarthArXiv
-preprint, version 2, https://doi.org/10.31223/X5948M).
+ecosystems* (Sotomayor, Lucieer, Turner, Barthelemy and Kattenborn; 2026, https://doi.org/10.1016/j.ophoto.2026.100169).
 
 Rangeland tiles come from two Calperum (South Australia) TERN sites:
 a medium-density site (grass hummock, shrub, mallee) and a low-density site
@@ -613,8 +612,8 @@ LiDAR data were collected with field operations provided by TERN (Terrestrial
 Ecosystem Research Network), Australia's land ecosystem observatory, enabled
 by NCRIS. Please acknowledge TERN when using the data.
 
-When using this record, please cite the preprint
-(https://doi.org/10.31223/X5948M) and this record's DOI.
+When using this record, please cite the article
+(https://doi.org/10.1016/j.ophoto.2026.100169) and this record's DOI.
 """
 
 

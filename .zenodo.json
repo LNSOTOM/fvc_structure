@@ -21,10 +21,10 @@
   ],
   "related_identifiers": [
     {
-      "identifier": "10.31223/X5948M",
+      "identifier": "10.1016/j.ophoto.2026.100169",
       "relation": "isDescribedBy",
       "scheme": "doi",
-      "resource_type": "publication-preprint"
+      "resource_type": "publication-article"
     },
     {
       "identifier": "10.5281/zenodo.24431573",

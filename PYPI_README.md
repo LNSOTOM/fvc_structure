@@ -5,7 +5,7 @@ point clouds.
 
 `fvc3d` implements the label-transfer method of Sotomayor et al. (2026),
 [*From 2D labels to 3D structure: Scalable label transfer and benchmarking of
-3D vegetation models in rangeland ecosystems*](https://doi.org/10.31223/X5948M):
+3D vegetation models in rangeland ecosystems*](https://doi.org/10.1016/j.ophoto.2026.100169):
 class height priors, voxel label transfer, watershed crown detection,
 crown-centric polar refinement and consolidation, in one call.
 
@@ -77,7 +77,7 @@ fvc3d.plot.crowns(result)                                # one colour per treeID
 
 - Guide: https://lnsotom.github.io/fvc_structure/
 - Source and research workflow: https://github.com/LNSOTOM/fvc_structure
-- Paper (preprint, accepted in ISPRS Open Journal of Photogrammetry and Remote Sensing): https://doi.org/10.31223/X5948M
+- Paper (ISPRS Open Journal of Photogrammetry and Remote Sensing): https://doi.org/10.1016/j.ophoto.2026.100169
 - UAS imagery and 2D labels (input to the label transfer): https://doi.org/10.5281/zenodo.15036860
 - Labelled 3D tiles and models: https://doi.org/10.5281/zenodo.24431573
 
@@ -87,9 +87,7 @@ If you use `fvc3d`, please cite the paper:
 
 > Sotomayor, L.N., Lucieer, A., Turner, D., Barthelemy, J., Kattenborn, T.
 > (2026). From 2D labels to 3D structure: Scalable label transfer and
-> benchmarking of 3D vegetation models in rangeland ecosystems. EarthArXiv
-> (preprint; accepted in ISPRS Open Journal of Photogrammetry and Remote Sensing,
-> special issue "Advanced Uncrewed Vehicles solutions: at the crossroad of Remote Sensing, Computer Vision and Robotics"). https://www.sciencedirect.com/science/article/pii/S2667393226000554
+> benchmarking of 3D vegetation models in rangeland ecosystems. *ISPRS Open Journal of Photogrammetry and Remote Sensing*, 100169. https://doi.org/10.1016/j.ophoto.2026.100169
 
 ## Acknowledgements
 

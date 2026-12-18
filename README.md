@@ -177,9 +177,8 @@ If you use this code, please cite the paper that describes it:
 
 > Sotomayor, L.N., Lucieer, A., Turner, D., Barthelemy, J., Kattenborn, T. (2026).
 > From 2D labels to 3D structure: Scalable label transfer and benchmarking of 3D
-> vegetation models in rangeland ecosystems. *EarthArXiv* (preprint; accepted in *ISPRS Open Journal of Photogrammetry and Remote Sensing*,
-> special issue "Advanced Uncrewed Vehicles solutions: at the crossroad of Remote Sensing, Computer Vision and Robotics").
-> https://www.sciencedirect.com/science/article/pii/S2667393226000554
+> vegetation models in rangeland ecosystems. *ISPRS Open Journal of Photogrammetry and Remote Sensing*, 100169.
+> https://doi.org/10.1016/j.ophoto.2026.100169
 
 GitHub's **Cite this repository** button gives the same reference (see [CITATION.cff](CITATION.cff)).
 
