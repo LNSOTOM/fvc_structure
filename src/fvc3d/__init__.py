@@ -26,7 +26,7 @@ from .quality_control import QualityReport, crown_retention, height_plausibility
 from .refinement import DEFAULT_HEIGHT_RANGES, consolidate, detect_crowns, polar_refine
 from .registration import AlignmentError, AlignmentReport, check_alignment
 
-__version__ = "0.1.1"
+__version__ = "0.1.2"
 
 
 def __getattr__(name):
