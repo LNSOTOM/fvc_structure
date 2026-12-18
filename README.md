@@ -179,6 +179,8 @@ If you use this code, please cite the paper that describes it:
 > From 2D labels to 3D structure: Scalable label transfer and benchmarking of 3D
 > vegetation models in rangeland ecosystems. *ISPRS Open Journal of Photogrammetry and Remote Sensing*, 100169.
 > https://doi.org/10.1016/j.ophoto.2026.100169
+>
+> Part of special issue: *Advanced Uncrewed Vehicles solutions: at the crossroad of Remote Sensing, Computer Vision and Robotics*.
 
 GitHub's **Cite this repository** button gives the same reference (see [CITATION.cff](CITATION.cff)).
 
